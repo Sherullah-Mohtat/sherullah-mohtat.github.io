@@ -1,0 +1,53 @@
+:orphan:
+
+=============
+Disclaimer
+=============
+
+**Last Updated:** January 2025
+
+1. Educational and Informational Purposes Only
+=================================================
+
+The content on **Sherullah Educational Blog** at `sherullah.com <https://sherullah.com>`_ is provided for educational and informational purposes only. Nothing on this website should be considered legal, financial, medical, or professional advice.
+
+2. Use at Your Own Risk
+==========================
+
+We share tutorials, examples, and explanations in good faith, but we do not guarantee that the information is complete, accurate, or suitable for your specific situation. You use any information or code from this website at your own risk. We are not responsible for any loss or damage, including loss of data or business, resulting from your use of this website.
+
+3. External Links
+====================
+
+This website may link to external websites, tools, documentation, or videos. We do not control and are not responsible for the content, privacy policies, or practices of any external websites. Accessing external links is at your own risk.
+
+4. Advertising and Affiliate Links
+=====================================
+
+We may display advertisements (such as Google AdSense) and/or affiliate links. This means we may earn a small commission if you click or purchase through certain links, at no extra cost to you. We do not guarantee the quality, reliability, or safety of third-party products or services. You should always research and make your own decisions before purchasing or using any product or service.
+
+5. No Guarantee of Availability
+==================================
+
+We do not guarantee that this website will always be available, error-free, or compatible with all devices and browsers. We may update, pause, or stop the website at any time without prior notice.
+
+6. Sample Code and Projects
+==============================
+
+Any code examples, scripts, or project ideas are intended for learning and personal or educational use. Before using any code in a production environment, you should review, test, and adapt it as needed for security and performance. We are not responsible for any issues arising from the use or misuse of code from this website.
+
+7. Changes to This Disclaimer
+================================
+
+We may update this Disclaimer from time to time. Any changes will be posted on this page with an updated "Last Updated" date.
+
+8. Contact
+==============
+
+If you have any questions about this Disclaimer, you can contact us at:
+
+Website: `sherullah.home.blog <https://sherullah.home.blog/>`_
+
+---
+
+*This Disclaimer is provided for general informational purposes and does not constitute legal advice. For specific legal guidance, please consult a qualified attorney.*

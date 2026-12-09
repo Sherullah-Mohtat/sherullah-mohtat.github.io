@@ -1,335 +1,476 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Sherullah</title>
- 
-  <!-- ============================================================================== -->
-  <!-- ===============================BookMark Releated code========================= -->
-  <!-- ============================================================================== -->
-        <link rel="icon" type="image/png" sizes="16x16" href="/images/site-logo-64.png">
-        <link rel="icon" type="image/png" sizes="32x32" href="/images/site-logo-64.png">
-        <link rel="apple-touch-icon" sizes="180x180" href="/images/sherullah-icon-180.png">   
-        
-        <link rel="manifest" href="/manifest.json">
-        
-        <meta name="theme-color" content="#000000">
-        <meta name="apple-mobile-web-app-capable" content="yes">
-        <meta name="apple-mobile-web-app-title" content="Sherullah">
-        <meta name="apple-mobile-web-app-status-bar-style" content="default"> 
-  <!-- ============================================================================== -->
-  <!-- ============================================================================== -->
-  <!-- ============================================================================== -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-/* =========================
-   Base
-   ========================= */
-* { box-sizing: border-box; }
-html, body { height: 100%; }
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #e6e6e6;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-/* =======================================
-   Header (sticky + horizontal scroll)
-   ======================================= */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: #111;
-  color: #fff;
-}
-
-.topbar {
-  display: flex;
-  align-items: center;
-  height: 44px;
-  background: #111;
-}
-
-.scroll-btn {
-  width: 40px;
-  height: 40px;
-  border: none;
-  background: #111;
-  color: #fff;
-  font-size: 18px;
-  cursor: pointer;
-  user-select: none;
-}
-
-.scroll-btn:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-#topNav {
-  flex: 1;
-  overflow-x: auto;
-  white-space: nowrap;
-  scrollbar-width: none; /* Firefox */
-  -webkit-overflow-scrolling: touch;
-}
-
-#topNav::-webkit-scrollbar { display: none; }
-
-.nav-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 40px;
-  padding: 0 25px;
-  color: #f1f1f1;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-.nav-link:hover {
-  background: #313131;
-  color: #ffffff;
-  text-decoration: none;
-  border-radius: 25px;
-}
-
-.nav-link.active {
-  background: #2c2e2d;
-  color: #fff;
-}
-
-/* =========================
-   Main
-   ========================= */
-main {
-  flex: 1;
-  background: #e6e6e6; /* page background behind cards */
-  padding: 22px 16px;
-}
-
-/* Cards grid (mobile-first) */
-.cardcontainer {
-  width: 100%;
-  max-width: 1400px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr; /* mobile: list */
-  gap: 24px;
-}
-
-@media (min-width: 700px) {
-  .cardcontainer { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (min-width: 1100px) {
-  .cardcontainer { grid-template-columns: repeat(4, 1fr); }
-}
-
-.card {
-  background: #f2f2f2;
-  border-radius: 22px;
-  padding: 44px 22px;
-  text-align: center;
-}
-
-.card h1 {
-  margin: 0 0 10px;
-  font-size: 40px;
-  color: #000;
-}
-
-.card p {
-  margin: 0 0 26px;
-  font-size: 16px;
-  color: #333;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 150px;
-  padding: 12px 28px;
-  background: #111;
-  color: #fff;
-  text-decoration: none;
-  font-size: 14px;
-  border-radius: 999px;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.btn:hover {
-  background: #000;
-  transform: scale(1.04);
-}
-
-/* ========================================
-   Footer (bottom + larger footer area)
-   ======================================== */
-footer {
-  background: #111;
-  color: #ccc;
-  min-height: 80px;
-  display: flex;
-  align-items: center;
-}
-
-.footer-scroll {
-  width: 100%;
-  overflow-x: auto;
-  white-space: nowrap;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-  padding: 20px 14px;
-  padding-top: 0;
-}
-
-.footer-scroll::-webkit-scrollbar { display: none; }
-
-.footer-scroll span,
-.footer-scroll a {
-  display: inline-block;
-  color: #ccc;
-  text-decoration: none;
-  font-size: 16px;
-  padding-right: 22px;
-  line-height: 1.8;
-}
-
-.footer-scroll a:hover {
-  text-decoration: underline;
-}
-/**********homeicon********/
-.nav-home img {
-  height: 18px;
-  width: 18px;
-  vertical-align: middle;
-  filter: brightness(0) invert(1); /*  black → white */
-}
-</style>
-</head>
-<body>
-
-<header>
-    <div class="topbar">
-
-        <!-- LEFT ARROW -->
-        <button class="scroll-btn" id="leftBtn">&#10094;</button>
-
-        <!-- NAV LINKS -->
-        <nav id="topNav">
-            <a class="nav-link nav-home" href="https://sherullah.com" title="Home"><img src="images/home48.png" alt="Home"></a>
-            <a class="nav-link" href="https://sherullah.com/docs-contents/postgresql/index.html">POSTGRESQL</a>
-            <a class="nav-link" href="https://sherullah.com/docs-contents/django/">DJANGO</a>
-            <a class="nav-link" href="https://sherullah.com/docs-contents/modelatlas/">MODEL ATLAS</a>
-     
-        <!-- RIGHT ARROW -->
-        <button class="scroll-btn" id="rightBtn">&#10095;</button>
+    <title>Tutorials &#8212; All Tutorials  documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="_static/css/hamza.css?v=9a172218" />
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script async="async" src="https://www.googletagmanager.com/gtag/js?id=G-958D81FYN3"></script>
+    <script src="_static/js/gmt.js?v=0c805194"></script>
+    <link rel="icon" href="favicon.jpg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" /><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/jpeg" href="_static/favicon.jpg">
+  <link rel="apple-touch-icon" href="_static/favicon.jpg">
+  <link rel="stylesheet" href="_static/css/hamza.css" type="text/css" />
+  <script>
+    (function() {
+      var savedDir = localStorage.getItem('hamza-dir');
+      var defaultDir = 'ltr';
+      var dir = savedDir || defaultDir;
+      document.documentElement.setAttribute('dir', dir);
+      if (document.documentElement.dir !== dir) {
+        document.documentElement.dir = dir;
+      }
+    })();
+  </script>
+  <script defer src="_static/js/hamza.js"></script>
+   
+  </head><body>
+  <header class="hamza-top-header" id="hamzaTopHeader">
+  <div class="hamza-header-container">
+    
+    <div class="hamza-brand">
+      <a href="#" class="hamza-brand-link">
+        <span class="hamza-brand-title">
+          Sherullah
+        </span>
+      </a>
     </div>
+
+    
+    <div class="hamza-search-wrapper">
+      <form class="hamza-search-form" action="search.html" method="get" role="search">
+        <input 
+          type="text" 
+          name="q" 
+          class="hamza-search-input" 
+          placeholder="Search tutorials..." 
+          aria-label="Search documentation"
+          autocomplete="off"
+        />
+        <button type="submit" class="hamza-search-button" aria-label="Submit search">
+          <svg class="hamza-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    
+    <div class="hamza-header-right">
+      <nav class="hamza-top-nav" id="hamzaTopNav">
+          <div class="hamza-dropdown">
+            <button class="hamza-dropdown-btn" type="button" aria-expanded="false">
+              AI & Agents
+              <svg class="hamza-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="hamza-dropdown-menu">
+                <a href="#" class="hamza-dropdown-item">AI Fundamentals</a>
+                <a href="#" class="hamza-dropdown-item">Autonomous Agents</a>
+                <a href="#" class="hamza-dropdown-item">RAG Systems</a>
+                <a href="#" class="hamza-dropdown-item">Model Context Protocol (MCP)</a>
+            </div>
+          </div>
+          <div class="hamza-dropdown">
+            <button class="hamza-dropdown-btn" type="button" aria-expanded="false">
+              Backend & Data
+              <svg class="hamza-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="hamza-dropdown-menu">
+                <a href="#" class="hamza-dropdown-item">System Design</a>
+                <a href="#" class="hamza-dropdown-item">REST & GraphQL APIs</a>
+                <a href="#" class="hamza-dropdown-item">PostgreSQL</a>
+                <a href="#" class="hamza-dropdown-item">Linux</a>
+            </div>
+          </div>
+          <div class="hamza-dropdown">
+            <button class="hamza-dropdown-btn" type="button" aria-expanded="false">
+              Legal
+              <svg class="hamza-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="hamza-dropdown-menu">
+                <a href="docs/Privacy-Policy/terms.html" class="hamza-dropdown-item">Terms of Use</a>
+                <a href="docs/Privacy-Policy/privacy.html" class="hamza-dropdown-item">Privacy Policy</a>
+                <a href="docs/Privacy-Policy/disclaimer.html" class="hamza-dropdown-item">Disclaimer</a>
+                <a href="docs/Privacy-Policy/affiliate-disclosure.html" class="hamza-dropdown-item">Affiliate Disclosure</a>
+                <a href="docs/Privacy-Policy/sponsor.html" class="hamza-dropdown-item">Sponsor</a>
+            </div>
+          </div>
+          <div class="hamza-dropdown">
+            <button class="hamza-dropdown-btn" type="button" aria-expanded="false">
+              Buy This Theme
+              <svg class="hamza-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="hamza-dropdown-menu">
+                <a href="https://sherullah.com/hamza-theme-docs/index.html" class="hamza-dropdown-item">Checkout Theme</a>
+                <a href="#" class="hamza-dropdown-item">Click to Buy</a>
+            </div>
+          </div>
+      </nav>
+
+      
+
+      
+        <div class="hamza-theme-controls">
+            <button class="hamza-theme-toggle" id="hamzaDarkModeToggle" title="Toggle Dark/Light Mode" aria-label="Toggle dark mode">
+              <svg class="hamza-icon-moon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </button>
+        </div>
+
+      
+      <button class="hamza-mobile-menu-toggle" id="hamzaMobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  
+  <div class="hamza-mobile-tray" id="hamzaMobileTray">
+      <div class="hamza-mobile-group">
+        <div class="hamza-mobile-group-title">AI & Agents</div>
+        <div class="hamza-mobile-group-links">
+            <a href="#" class="hamza-mobile-link">AI Fundamentals</a>
+            <a href="#" class="hamza-mobile-link">Autonomous Agents</a>
+            <a href="#" class="hamza-mobile-link">RAG Systems</a>
+            <a href="#" class="hamza-mobile-link">Model Context Protocol (MCP)</a>
+        </div>
+      </div>
+      <div class="hamza-mobile-group">
+        <div class="hamza-mobile-group-title">Backend & Data</div>
+        <div class="hamza-mobile-group-links">
+            <a href="#" class="hamza-mobile-link">System Design</a>
+            <a href="#" class="hamza-mobile-link">REST & GraphQL APIs</a>
+            <a href="#" class="hamza-mobile-link">PostgreSQL</a>
+            <a href="#" class="hamza-mobile-link">Linux</a>
+        </div>
+      </div>
+      <div class="hamza-mobile-group">
+        <div class="hamza-mobile-group-title">Legal</div>
+        <div class="hamza-mobile-group-links">
+            <a href="docs/Privacy-Policy/terms.html" class="hamza-mobile-link">Terms of Use</a>
+            <a href="docs/Privacy-Policy/privacy.html" class="hamza-mobile-link">Privacy Policy</a>
+            <a href="docs/Privacy-Policy/disclaimer.html" class="hamza-mobile-link">Disclaimer</a>
+            <a href="docs/Privacy-Policy/affiliate-disclosure.html" class="hamza-mobile-link">Affiliate Disclosure</a>
+            <a href="docs/Privacy-Policy/sponsor.html" class="hamza-mobile-link">Sponsor</a>
+        </div>
+      </div>
+      <div class="hamza-mobile-group">
+        <div class="hamza-mobile-group-title">Buy This Theme</div>
+        <div class="hamza-mobile-group-links">
+            <a href="https://sherullah.com/hamza-theme-docs/index.html" class="hamza-mobile-link">Checkout Theme</a>
+            <a href="#" class="hamza-mobile-link">Click to Buy</a>
+        </div>
+      </div>
+      <div class="hamza-mobile-group hamza-mobile-controls">
+        <div class="hamza-mobile-group-title">Display Preferences</div>
+        <div class="hamza-mobile-controls-row">
+            <button class="hamza-theme-toggle hamza-mobile-btn" id="hamzaDarkModeToggleMobile" title="Toggle Dark/Light Mode" aria-label="Toggle dark mode">
+              <svg class="hamza-icon-moon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <span>Dark Mode</span>
+            </button>
+        </div>
+      </div>
+  </div>
 </header>
 
-<main>
-<!---------------------------------- cards section------------------------------->
-   <div class="cardcontainer">   
-      <!-- Postgresql Card -->
-      <div class="card">
-         <h1>POSTGRESQL</h1>
-         <p>An advanced open-source relational database system focused on reliability, performance, and data integrity.</p>
-         <a href="https://sherullah.com/docs-contents/postgresql/index.html" class="btn">Learn Postgresql</a>
-      </div>
+  
+  <nav class="hamza-subnav" id="hamzaSubnav" aria-label="Category Navigation">
+  <div class="hamza-subnav-container">
     
-      <!-- Django Card -->
-      <div class="card">
-         <h1>DJANGO</h1>
-         <p>A high-level Python web framework that enables rapid development of secure and maintainable web applications.</p>
-         <a href="https://sherullah.com/docs-contents/django/index.html" class="btn">Learn Django</a>
-      </div>
+    <button class="hamza-sidebar-toggle" id="hamzaSidebarToggle" aria-label="Toggle Sidebar Navigation" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
 
-      <!-- MODEL ATLAS Card -->
-      <div class="card">
-         <h1>MODEL ATLAS</h1>
-         <p>A high-level Python web framework that enables rapid development of secure and maintainable web applications.</p>
-         <a href="https://sherullah.com/docs-contents/modelatlas/index.html" class="btn">Learn Django</a>
-      </div>
     
-   </div>
-<!---------------------------------- cards sectionEnd ------------------------------->
-</main>
-
-<footer>
-    <div class="footer-scroll">
-    <!-- <span>&copy; 2024 Sherullah – Education Resource Center</span> -->
-    <a class="btn-link" href="sponsor.html">Sponsor</a>
-    <a class="btn-link" href="privacy.html">Privacy Policy</a>
-    <a class="btn-link" href="terms.html">Terms</a>
-    <a class="btn-link" href="disclaimer.html">Disclaimer</a>
-    <a class="btn-link" href="affiliate-disclosure.html">Disclosure</a>
-    <a class="btn-link" href="https://sherullah.home.blog/">Contact Us</a>
+    <div class="hamza-subnav-scroll">
+      <ul class="hamza-category-list">
+          <li class="hamza-category-item">
+            <a href="#" class="hamza-category-link is-active">
+              HOME
+            </a>
+          </li>
+          <li class="hamza-category-item">
+            <a href="https://sherullah.com/docs-contents/postgresql/index.html" class="hamza-category-link">
+              POSTGRESQL
+            </a>
+          </li>
+          <li class="hamza-category-item">
+            <a href="https://sherullah.com/docs-contents/modelatlas/index.html" class="hamza-category-link">
+              MODELATLAS
+            </a>
+          </li>
+          <li class="hamza-category-item">
+            <a href="https://sherullah.com/docs-contents/django/index.html" class="hamza-category-link">
+              DJANGO
+            </a>
+          </li>
+          <li class="hamza-category-item">
+            <a href="#" class="hamza-category-link">
+              MCP
+            </a>
+          </li>
+      </ul>
     </div>
+  </div>
+</nav><div class="hamza-main-wrapper">
+    
+    <div class="hamza-drawer-backdrop" id="hamzaDrawerBackdrop"></div>
+
+    
+    <aside class="hamza-sidebar" id="hamzaSidebar">
+      <div class="hamza-sidebar-inner">
+  
+  <div class="hamza-toctree-container">
+    
+  </div>
+</div>
+    </aside>
+
+    
+    <main class="hamza-content-area" id="main-content">
+      <div class="hamza-content-inner">
+        
+        <div class="hamza-breadcrumbs-wrapper">
+  <nav class="hamza-breadcrumbs" aria-label="Breadcrumb">
+    <a href="#" class="hamza-breadcrumb-item hamza-breadcrumb-home">
+      <svg class="hamza-home-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+      </svg>
+      <span>Home</span>
+    </a>
+  </nav>
+</div>
+
+        
+        <article class="hamza-article-card">
+
+  <div class="hamza-body-content" role="main">
+    <section id="tutorials">
+<h1>Tutorials<a class="headerlink" href="#tutorials" title="Link to this heading">¶</a></h1>
+<style>
+  .lang-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 20px 0;
+  }
+
+  .lang-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 32px 20px;
+    text-decoration: none !important;
+    color: #1f2937 !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .lang-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+  }
+
+  .lang-card-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lang-card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    color: #111827;
+  }
+
+  .lang-card-desc {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: #4b5563;
+    margin: 0;
+  }
+</style>
+
+<!-- ----Start PostgreSQL Card---- -->
+<div class="lang-card-grid">
+  <a href="https://sherullah.com/docs-contents/postgresql/index.html" class="lang-card">
+    <div class="lang-card-icon">
+      <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#336791" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="12" cy="5" rx="9" ry="3"/>
+        <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+      </svg>
+    </div>
+    <div class="lang-card-title">PostgreSQL</div>
+    <p class="lang-card-desc">Advanced open-source relational database</p>
+  </a>
+  <!-- ----End PostgreSQL Card---- -->
+
+  <!-- ----Start Django Card---- -->
+  <a href="https://sherullah.com/docs-contents/django/" class="lang-card">
+    <div class="lang-card-icon">
+      <svg viewBox="0 0 48 48" width="44" height="44">
+        <rect width="48" height="48" rx="10" fill="#092E20"/>
+        <text x="50%" y="64%" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="800" font-size="22">dj</text>
+      </svg>
+    </div>
+    <div class="lang-card-title">Django</div>
+    <p class="lang-card-desc">High-level Python web framework</p>
+  </a>
+  <!-- ----End Django Card---- -->
+
+  <!-- ----Start MCP Card---- -->
+  <a href="#mcp" class="lang-card">
+    <div class="lang-card-icon">
+      <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="4" width="16" height="16" rx="3"/>
+        <circle cx="9" cy="9" r="1.5" fill="#D97706"/>
+        <circle cx="15" cy="9" r="1.5" fill="#D97706"/>
+        <path d="M9 15h6"/>
+        <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+      </svg>
+    </div>
+    <div class="lang-card-title">MCP</div>
+    <p class="lang-card-desc">Connect AI models to external data and tools</p>
+  </a>
+  <!-- ----End MCP Card---- -->
+
+ <!-- ----Start FastAPI Card-- -->
+ <a href="#fastapi" class="lang-card">
+    <div class="lang-card-icon">
+      <svg viewBox="0 0 24 24" width="44" height="44" fill="none">
+        <circle cx="12" cy="12" r="10" fill="#009688"/>
+        <path d="M13 6L7.5 13H12L11 18L16.5 11H12L13 6Z" fill="#ffffff"/>
+      </svg>
+    </div>
+    <div class="lang-card-title">FastAPI</div>
+    <p class="lang-card-desc">Modern, high-performance Python API framework</p>
+ </a>
+ <!-- ----End FastAPI Card---- -->
+
+ <!-- ----Start ModelAtlas Card---- -->
+ <a href="https://sherullah.com/docs-contents/modelatlas/index.html" class="lang-card">
+    <div class="lang-card-icon">
+      <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
+        <line x1="9" y1="3" x2="9" y2="18"/>
+        <line x1="15" y1="6" x2="15" y2="21"/>
+      </svg>
+    </div>
+    <div class="lang-card-title">ModelAtlas</div>
+    <p class="lang-card-desc">Explore, compare, and navigate AI models</p>
+ </a>
+ <!-- ----End ModelAtlas Card---- -->
+
+</div><div class="toctree-wrapper compound">
+</div>
+</section>
+
+  </div>
+
+  
+</article>
+      </div>
+    </main>
+  </div>
+<footer class="hamza-footer">
+  <div class="hamza-footer-container">
+    <div class="hamza-footer-grid">
+      
+      <div class="hamza-footer-col hamza-footer-col-main">
+          <div class="hamza-footer-brand">
+            <span class="hamza-brand-title">
+              Sherullah
+            </span>
+          </div>
+            <p class="hamza-footer-desc">
+              Free, interactive developer tutorials featuring clear step-by-step guides, architecture diagrams, and practical examples covering AI, Autonomous Agents, RAG, MCP, REST APIs, PostgreSQL, Linux, and system design.
+            </p>
+      </div>
+
+      
+          <div class="hamza-footer-col">
+            <h4 class="hamza-footer-title">AI & Intelligent Systems</h4>
+            <ul class="hamza-footer-links">
+                <li><a href="#">AI Fundamentals</a></li>
+                <li><a href="#">Autonomous AI Agents</a></li>
+                <li><a href="#">RAG (Retrieval-Augmented Generation)</a></li>
+                <li><a href="#">Model Context Protocol (MCP)</a></li>
+            </ul>
+          </div>
+          <div class="hamza-footer-col">
+            <h4 class="hamza-footer-title">Backend, Data & Systems</h4>
+            <ul class="hamza-footer-links">
+                <li><a href="docs/index.html">System Design</a></li>
+                <li><a href="#">REST & GraphQL APIs</a></li>
+                <li><a href="#">PostgreSQL & SQL Mastery</a></li>
+                <li><a href="#">Linux Command Line & Admin</a></li>
+            </ul>
+          </div>
+          <div class="hamza-footer-col">
+            <h4 class="hamza-footer-title">Legal & Policies</h4>
+            <ul class="hamza-footer-links">
+                <li><a href="docs/Privacy-Policy/terms.html">Terms of Use</a></li>
+                <li><a href="docs/Privacy-Policy/privacy.html">Privacy Policy</a></li>
+                <li><a href="docs/Privacy-Policy/disclaimer.html">Disclaimer</a></li>
+                <li><a href="docs/Privacy-Policy/affiliate-disclosure.html">Affiliate Disclosure</a></li>
+                <li><a href="docs/Privacy-Policy/sponsor.html">Sponsor</a></li>
+            </ul>
+          </div>
+    </div>
+
+    
+      <div class="hamza-footer-bottom">
+          <div class="hamza-bottom-links">
+              <a href="#">All Tutorials</a><span class="hamza-bottom-sep">|</span>
+              <a href="docs/Privacy-Policy/terms.html">Terms of Use</a><span class="hamza-bottom-sep">|</span>
+              <a href="docs/Privacy-Policy/privacy.html">Privacy Policy</a><span class="hamza-bottom-sep">|</span>
+              <a href="docs/Privacy-Policy/disclaimer.html">Disclaimer</a><span class="hamza-bottom-sep">|</span>
+              <a href="docs/Privacy-Policy/affiliate-disclosure.html">Affiliate Disclosure</a><span class="hamza-bottom-sep">|</span>
+              <a href="docs/Privacy-Policy/sponsor.html">Sponsor</a>
+          </div>
+        <div class="hamza-copyright">
+            &copy; Copyright 2024 Sherullah Mohtat. All rights reserved.
+        </div>
+      </div>
+  </div>
 </footer>
-
-<script>
-  const nav = document.getElementById('topNav');
-  const links = document.querySelectorAll('.nav-link');
-  const leftBtn = document.getElementById('leftBtn');
-  const rightBtn = document.getElementById('rightBtn');
-
-  function scrollMenu(delta) {
-    nav.scrollBy({ left: delta, behavior: 'smooth' });
-  }
-
-  leftBtn.addEventListener('click', () => scrollMenu(-200));
-  rightBtn.addEventListener('click', () => scrollMenu(200));
-
-  function updateButtons() {
-    const maxScroll = nav.scrollWidth - nav.clientWidth;
-    leftBtn.disabled = nav.scrollLeft <= 0;
-    rightBtn.disabled = nav.scrollLeft >= maxScroll - 1;
-  }
-
-  nav.addEventListener('scroll', updateButtons);
-  window.addEventListener('resize', updateButtons);
-
-  // Active link highlight (based on current URL)
-  function setActiveLink() {
-    const current = window.location.href;
-    links.forEach(a => {
-      a.classList.toggle('active', current === a.href);
-    });
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    setActiveLink();
-    updateButtons();
-  });
-</script>
-
-  <!-- ============================================================================== -->
-  <!-- ===============================BookMark App Releated code========================= -->
-  <!-- ============================================================================== -->
-      <script>
-        if ("serviceWorker" in navigator) {
-          window.addEventListener("load", function () {
-            navigator.serviceWorker
-              .register("/sw.js")
-              .then(function (registration) {
-                console.log("Service Worker registered:", registration.scope);
-              })
-              .catch(function (error) {
-                console.log("Service Worker registration failed:", error);
-              });
-          });
-        }
-      </script>  
-  <!-- ============================================================================== -->
-  <!-- ============================================================================== -->
-  <!-- ============================================================================== --> 
-</body>
+  </body>
 </html>
-

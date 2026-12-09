@@ -1,0 +1,47 @@
+:orphan:
+
+================
+Privacy Policy
+================
+
+**Last Updated:** January 2025
+
+1. Information We Do NOT Collect
+===================================
+
+We do not collect personal information such as names, emails, phone numbers, or login details. This website is a static educational blog and does not store any user data.
+
+2. Log Data & Analytics
+==========================
+
+We may use tools like Google Analytics or GitHub Pages traffic logs to understand general visitor activity. This information is anonymous and used only to improve our website.
+
+3. Cookies and Third-Party Advertisements
+============================================
+
+We may display Google AdSense or other third-party advertisements. These partners may use cookies to deliver better ad experiences. You can opt-out of personalized ads at: `Google Ad Settings <https://www.google.com/settings/ads>`_.
+
+4. Third-Party Links
+=======================
+
+We may link to other websites. We are not responsible for the privacy policies of external sites.
+
+5. Children's Privacy
+======================
+
+We do not knowingly collect information from children under 13 years old.
+
+6. Data Security
+===================
+
+Our website is static and does not store personal data. We use secure hosting methods provided by GitHub Pages.
+
+7. Changes to This Policy
+===========================
+
+We may update this Privacy Policy occasionally. The updated policy will always be available on this page.
+
+8. Contact Us
+================
+
+Website: `sherullah.home.blog <https://sherullah.home.blog/>`_

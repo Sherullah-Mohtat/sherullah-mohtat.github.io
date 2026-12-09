@@ -1,0 +1,68 @@
+:orphan:
+
+=============
+Terms of Use
+=============
+
+**Last Updated:** January 2025
+
+1. Purpose of This Website
+===========================
+
+This website (**Sherullah Educational Blog**) is a static educational blog hosted at `sherullah.com <https://sherullah.com>`_. It provides tutorials and learning content for educational purposes only. We do not guarantee that the information on this site is complete, accurate, or up-to-date.
+
+2. No User Accounts & No Data Storage
+======================================
+
+We do not provide user registration or login features and we do not intentionally store personal information such as names, email addresses, or passwords. Third-party services such as GitHub Pages hosting or analytics providers may collect technical data as described in our `Privacy Policy <privacy.html>`_.
+
+3. Acceptable Use
+==================
+
+By using this website, you agree not to use it for any unlawful purpose, not to attempt to gain unauthorized access to the site or its servers, and not to interfere with the normal operation of the website. You are responsible for ensuring that your use complies with all laws in your country or region.
+
+4. Intellectual Property
+=========================
+
+Unless otherwise stated, the content on this website, including text, code examples, and layout, is owned by Sherullah Educational Blog or used with permission. You may use code snippets for personal or educational projects. You may not re-publish large portions of content as your own or sell our content without permission.
+
+5. Educational Content Only – No Professional Advice
+======================================================
+
+All content is provided for educational and informational purposes only. Nothing on this website should be taken as legal, financial, medical, or professional advice. Any actions you take based on the information here are at your own risk.
+
+6. Third-Party Links & Services
+==================================
+
+This website may link to external websites, documentation, or videos. We are not responsible for the content, privacy practices, or policies of any external sites. Please review their policies before interacting with them.
+
+7. Advertising & Affiliate Links
+==================================
+
+We may display advertising (such as Google AdSense) or affiliate links. These help support the maintenance of this website. We do not guarantee the quality or safety of third-party products or services promoted through ads or affiliate links.
+
+8. Disclaimer of Warranties
+=============================
+
+This website is provided on an "as is" and "as available" basis. We make no warranties, express or implied, regarding the operation of the site or the information provided. We do not guarantee that the site will always be available or free from errors.
+
+9. Limitation of Liability
+============================
+
+To the fullest extent permitted by law, we will not be liable for any direct, indirect, incidental, consequential, or special damages arising out of your use of or inability to use this website, including loss of data or profits.
+
+10. Changes to These Terms
+============================
+
+We may update these Terms of Use from time to time. Any changes will be posted on this page with an updated "Last Updated" date. By continuing to use the website after changes are posted, you agree to the updated terms.
+
+11. Contact Us
+=================
+
+If you have any questions about these Terms of Use, you can contact us at:
+
+Website: `sherullah.home.blog <https://sherullah.home.blog/>`_
+
+-------
+
+*This Terms of Use page is provided for general informational purposes only and does not constitute legal advice. For specific legal requirements, please consult a qualified attorney.*
