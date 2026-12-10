@@ -15,7 +15,8 @@
     <script src="../../_static/js/gmt.js?v=80bf7ee8"></script>
     <link rel="icon" href="favicon.jpg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
-    <link rel="search" title="Search" href="../../search.html" /><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/jpeg" href="../../_static/favicon.jpg">
   <link rel="apple-touch-icon" href="../../_static/favicon.jpg">
   <link rel="stylesheet" href="../../_static/css/hamza.css" type="text/css" />
@@ -32,6 +33,13 @@
   </script>
   <script defer src="../../_static/js/hamza.js"></script>
    
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PD72D8LD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
   </head><body>
   <header class="hamza-top-header" id="hamzaTopHeader">
   <div class="hamza-header-container">
@@ -320,6 +328,7 @@
       </div>
     </main>
   </div>
+  
 <footer class="hamza-footer">
   <div class="hamza-footer-container">
     <div class="hamza-footer-grid">
@@ -382,5 +391,29 @@
       </div>
   </div>
 </footer>
+  <script>
+    (async function () {
+      try {
+        const res = await fetch('/version.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const latest = String(data.version || '');
+        if (!latest) return;
+
+        const key = 'sphinx_seen_version';
+        const reloadGuardKey = 'sphinx_reloaded_for_' + latest;
+        const previous = localStorage.getItem(key);
+
+        if (previous && previous !== latest && !sessionStorage.getItem(reloadGuardKey)) {
+          sessionStorage.setItem(reloadGuardKey, '1');
+          localStorage.setItem(key, latest);
+          window.location.reload();
+          return;
+        }
+        localStorage.setItem(key, latest);
+      } catch (e) {}
+    })();
+  </script>
+
   </body>
 </html>

@@ -132,6 +132,27 @@ Tutorials
 
 
 
+.. list-table::
+   :widths: 50 50
+   :header-rows: 1
+
+   * - Mermaid Code
+     - Rendered Diagram
+   * - .. code-block:: text
+
+          flowchart TD
+              A[Start] --> B{Is it working?}
+              B -- Yes --> C[Great!]
+              B -- No --> D[Debug]
+              D --> B
+
+     - .. mermaid::
+
+          flowchart TD
+              A[Start] --> B{Is it working?}
+              B -- Yes --> C[Great!]
+              B -- No --> D[Debug]
+              D --> B
 
 
 
