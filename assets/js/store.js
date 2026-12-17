@@ -1,4 +1,4 @@
-// SphinxForge Shared Storefront Logic (Cart persistence via localStorage, Preview Modal, Nav & Footer)
+// SphinxForge Shared Storefront Logic (Cart persistence via localStorage, Live Preview Modal, Polar Checkout, Nav & Footer)
 
 const CART_STORAGE_KEY = 'sphinxforge_cart_v1';
 
@@ -25,6 +25,16 @@ function saveCartToStorage() {
 
 function getBasePath() {
     return window.location.pathname.includes('/pages/') ? '../' : './';
+}
+
+function formatPrice(amount) {
+    return Number.isInteger(amount) ? `$${amount}` : `$${amount.toFixed(2)}`;
+}
+
+function calculateItemPrice(basePrice, licenseKey) {
+    const mult = LICENSE_MULTIPLIERS[licenseKey]?.mult ?? 1;
+    const raw = basePrice * mult;
+    return Number.isInteger(raw) ? raw : Number(raw.toFixed(2));
 }
 
 function injectSharedChrome() {
@@ -143,13 +153,16 @@ function injectSharedChrome() {
     if (modalsMount) {
         modalsMount.innerHTML = `
             <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
-                <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[90vh] overflow-y-auto flex flex-col">
-                    <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 sticky top-0 bg-white z-10">
+                <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[92vh] overflow-y-auto flex flex-col">
+                    <div class="flex items-center justify-between gap-3 px-6 py-4 border-b border-slate-200 sticky top-0 bg-white z-10">
                         <div>
                             <h3 id="modal-title" class="text-lg font-bold text-slate-900 font-mono">mohtat-sphinx-theme</h3>
-                            <p id="modal-subtitle" class="text-xs text-slate-500">Interactive Documentation Preview</p>
+                            <p id="modal-subtitle" class="text-xs text-slate-500">Live Documentation Preview</p>
                         </div>
-                        <div class="flex items-center gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <a id="modal-fullscreen-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors">
+                                Full Screen ↗
+                            </a>
                             <button id="preview-mode-toggle" onclick="togglePreviewTheme()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors">
                                 <span id="preview-mode-icon">🌙</span>
                                 <span id="preview-mode-label">Dark Preview</span>
@@ -161,6 +174,10 @@ function injectSharedChrome() {
                     </div>
 
                     <div class="p-6 space-y-6">
+                        <div id="modal-live-frame-wrap" class="hidden rounded-xl border border-slate-200 overflow-hidden bg-slate-950">
+                            <iframe id="modal-live-frame" src="" title="Live Theme Preview" class="w-full h-[62vh] border-0 bg-white" loading="lazy"></iframe>
+                        </div>
+
                         <div id="modal-docs-canvas" class="rounded-xl border border-slate-200 overflow-hidden transition-colors duration-300 bg-white text-slate-900">
                             <div id="modal-docs-topbar" class="px-4 py-2.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-xs">
                                 <div class="flex items-center gap-2">
@@ -169,7 +186,7 @@ function injectSharedChrome() {
                                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
                                     <span class="ml-2 font-mono text-[11px] opacity-70">https://docs.example.com/en/latest/</span>
                                 </div>
-                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-500">v2.4 Live</span>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-500">v2.4 Preview</span>
                             </div>
                             <div class="grid md:grid-cols-12 min-h-[220px]">
                                 <div id="modal-docs-sidebar" class="md:col-span-3 p-4 border-b md:border-b-0 md:border-r border-slate-200 bg-slate-50 space-y-2 text-xs">
@@ -203,9 +220,9 @@ function injectSharedChrome() {
                                     <option value="enterprise">Enterprise Unlimited License (5x)</option>
                                 </select>
                                 <div class="flex items-center justify-between pt-2">
-                                    <span id="modal-price" class="text-2xl font-extrabold text-slate-900">$29</span>
+                                    <span id="modal-price" class="text-2xl font-extrabold text-slate-900">$35.99</span>
                                     <button id="modal-add-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors">
-                                        Add to Cart
+                                        Buy on Polar
                                     </button>
                                 </div>
                             </div>
@@ -230,9 +247,9 @@ function injectSharedChrome() {
                             <span id="cart-subtotal" class="text-xl font-extrabold text-slate-900">$0</span>
                         </div>
                         <button id="checkout-btn" onclick="handleCheckout()" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition-colors disabled:opacity-50">
-                            Proceed to Checkout
+                            Proceed to Polar Checkout
                         </button>
-                        <p class="text-[11px] text-center text-slate-500">Instant digital download &amp; private PyPI key after checkout.</p>
+                        <p class="text-[11px] text-center text-slate-500">Processed via Polar with instant repo &amp; license access.</p>
                     </div>
                 </div>
             </div>
@@ -308,11 +325,17 @@ function renderThemeCards(containerId, themeList) {
     const grid = document.getElementById(containerId);
     if (!grid) return;
 
-    grid.innerHTML = themeList.map(theme => `
-        <article class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg hover:border-indigo-200 transition-all flex flex-col">
-            <div class="relative h-44 bg-gradient-to-br ${theme.previewBg} p-4 border-b border-slate-200/80 overflow-hidden cursor-pointer" onclick="openPreviewModal('${theme.id}')">
-                <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${theme.badgeColor} shadow-sm">${theme.badge}</span>
-                <div class="h-full rounded-lg border ${theme.previewDark ? 'border-slate-700 bg-slate-900/90 text-slate-200' : 'border-slate-200 bg-white/95 text-slate-800'} shadow-md flex flex-col overflow-hidden transform group-hover:-translate-y-1 transition-transform duration-300">
+    grid.innerHTML = themeList.map(theme => {
+        const isAvailable = theme.available !== false;
+        const installText = theme.installCmd || `pip install ${theme.name}`;
+        const priceText = typeof formatPrice === 'function' ? formatPrice(theme.price) : `$${theme.price}`;
+        const actionLabel = !isAvailable ? 'Coming Soon' : (theme.polarUrl ? 'Buy on Polar' : 'Add to Cart');
+
+        return `
+        <article class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm transition-all flex flex-col ${isAvailable ? 'hover:shadow-lg hover:border-indigo-200' : 'opacity-60 grayscale-[35%] select-none'}">
+            <div class="relative h-44 bg-gradient-to-br ${theme.previewBg} p-4 border-b border-slate-200/80 overflow-hidden ${isAvailable ? 'cursor-pointer' : 'cursor-not-allowed'}" ${isAvailable ? `onclick="openPreviewModal('${theme.id}')"` : ''}>
+                <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isAvailable ? theme.badgeColor : 'bg-slate-700 text-slate-100'} shadow-sm">${isAvailable ? theme.badge : 'Disabled'}</span>
+                <div class="h-full rounded-lg border ${theme.previewDark ? 'border-slate-700 bg-slate-900/90 text-slate-200' : 'border-slate-200 bg-white/95 text-slate-800'} shadow-md flex flex-col overflow-hidden ${isAvailable ? 'transform group-hover:-translate-y-1 transition-transform duration-300' : ''}">
                     <div class="px-2.5 py-1.5 border-b ${theme.previewDark ? 'border-slate-700 bg-slate-800' : 'border-slate-100 bg-slate-50'} flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-rose-400"></span>
                         <span class="w-2 h-2 rounded-full bg-amber-400"></span>
@@ -331,7 +354,7 @@ function renderThemeCards(containerId, themeList) {
                             <div class="h-1.5 rounded w-full ${theme.previewDark ? 'bg-slate-700' : 'bg-slate-200'}"></div>
                             <div class="h-1.5 rounded w-5/6 ${theme.previewDark ? 'bg-slate-700' : 'bg-slate-200'}"></div>
                             <div class="h-10 rounded-md ${theme.previewDark ? 'bg-slate-950 border border-slate-700' : 'bg-slate-900'} p-1.5 flex items-center">
-                                <span class="font-mono text-[8px] text-emerald-400 truncate">$ pip install ${theme.name}</span>
+                                <span class="font-mono text-[8px] text-emerald-400 truncate">$ ${installText}</span>
                             </div>
                         </div>
                     </div>
@@ -341,10 +364,10 @@ function renderThemeCards(containerId, themeList) {
             <div class="p-5 flex-1 flex flex-col">
                 <div class="flex items-start justify-between gap-2">
                     <div>
-                        <h3 class="font-mono font-bold text-sm sm:text-base text-slate-900 group-hover:text-indigo-600 transition-colors">${theme.name}</h3>
+                        <h3 class="font-mono font-bold text-sm sm:text-base text-slate-900 ${isAvailable ? 'group-hover:text-indigo-600 transition-colors' : ''}">${theme.name}</h3>
                         <p class="text-xs text-slate-500 font-medium">${theme.tagline}</p>
                     </div>
-                    <span class="font-extrabold text-lg text-slate-900">$${theme.price}</span>
+                    <span class="font-extrabold text-lg text-slate-900">${priceText}</span>
                 </div>
                 <p class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed flex-1">${theme.description}</p>
 
@@ -358,29 +381,64 @@ function renderThemeCards(containerId, themeList) {
                 </div>
 
                 <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-2 gap-2.5">
-                    <button onclick="openPreviewModal('${theme.id}')" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold transition-colors">
+                    <button
+                        ${isAvailable ? `onclick="openPreviewModal('${theme.id}')"` : 'disabled aria-disabled="true"'}
+                        class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs font-semibold transition-colors ${isAvailable ? 'hover:bg-slate-50' : 'opacity-50 cursor-not-allowed'}"
+                    >
                         Live Preview
                     </button>
-                    <button onclick="addToCart('${theme.id}', 'single')" class="px-3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition-colors">
-                        Add to Cart
+                    <button
+                        ${isAvailable ? `onclick="buyOrAddTheme('${theme.id}', 'single')"` : 'disabled aria-disabled="true"'}
+                        class="px-3 py-2.5 rounded-xl text-white text-xs font-semibold shadow-sm transition-colors ${isAvailable ? 'bg-indigo-600 hover:bg-indigo-700' : 'bg-slate-400 cursor-not-allowed'}"
+                    >
+                        ${actionLabel}
                     </button>
                 </div>
             </div>
         </article>
-    `).join('');
+        `;
+    }).join('');
 }
+
 
 function openPreviewModal(themeId) {
     activePreviewTheme = THEMES.find(t => t.id === themeId);
-    if (!activePreviewTheme) return;
+    if (!activePreviewTheme || activePreviewTheme.available === false) return;
 
     isPreviewDark = activePreviewTheme.previewDark;
     document.getElementById('modal-title').textContent = activePreviewTheme.name;
-    document.getElementById('modal-subtitle').textContent = activePreviewTheme.tagline + ' — Interactive Documentation Preview';
+    document.getElementById('modal-subtitle').textContent = activePreviewTheme.demoUrl
+        ? `${activePreviewTheme.tagline} — Live Documentation Preview`
+        : `${activePreviewTheme.tagline} — Interactive Documentation Preview`;
+
+    const frameWrap = document.getElementById('modal-live-frame-wrap');
+    const frameEl = document.getElementById('modal-live-frame');
+    const docsCanvas = document.getElementById('modal-docs-canvas');
+    const modeToggle = document.getElementById('preview-mode-toggle');
+    const fullscreenLink = document.getElementById('modal-fullscreen-link');
+
+    if (activePreviewTheme.demoUrl) {
+        frameEl.src = activePreviewTheme.demoUrl;
+        frameWrap.classList.remove('hidden');
+        docsCanvas.classList.add('hidden');
+        modeToggle.classList.add('hidden');
+        fullscreenLink.href = activePreviewTheme.demoUrl;
+        fullscreenLink.classList.remove('hidden');
+    } else {
+        frameEl.src = '';
+        frameWrap.classList.add('hidden');
+        docsCanvas.classList.remove('hidden');
+        modeToggle.classList.remove('hidden');
+        fullscreenLink.classList.add('hidden');
+    }
+
     document.getElementById('modal-preview-name').textContent = activePreviewTheme.name;
     document.getElementById('modal-preview-desc').textContent = activePreviewTheme.description;
     document.getElementById('modal-pip-cmd').textContent = `pip install ${activePreviewTheme.name}`;
     document.getElementById('modal-license-select').value = 'single';
+
+    const addBtn = document.getElementById('modal-add-btn');
+    addBtn.textContent = activePreviewTheme.polarUrl ? 'Buy on Polar' : 'Add to Cart';
 
     document.getElementById('modal-features').innerHTML = activePreviewTheme.features.map(f => `
         <li class="flex items-center gap-2">
@@ -389,9 +447,9 @@ function openPreviewModal(themeId) {
         </li>
     `).join('');
 
-    document.getElementById('modal-add-btn').onclick = () => {
+    addBtn.onclick = () => {
         const license = document.getElementById('modal-license-select').value;
-        addToCart(activePreviewTheme.id, license);
+        buyOrAddTheme(activePreviewTheme.id, license);
         closePreviewModal();
     };
 
@@ -405,6 +463,8 @@ function openPreviewModal(themeId) {
 
 function closePreviewModal() {
     const modal = document.getElementById('preview-modal');
+    const frameEl = document.getElementById('modal-live-frame');
+    if (frameEl) frameEl.src = '';
     if (!modal) return;
     modal.classList.add('hidden');
     modal.classList.remove('flex');
@@ -421,6 +481,7 @@ function applyPreviewMode() {
     const sidebar = document.getElementById('modal-docs-sidebar');
     const icon = document.getElementById('preview-mode-icon');
     const label = document.getElementById('preview-mode-label');
+    if (!canvas || !topbar || !sidebar || !icon || !label) return;
 
     if (isPreviewDark) {
         canvas.className = 'rounded-xl border border-slate-700 overflow-hidden transition-colors duration-300 bg-slate-900 text-slate-100';
@@ -440,13 +501,26 @@ function applyPreviewMode() {
 function updateModalPrice() {
     if (!activePreviewTheme) return;
     const license = document.getElementById('modal-license-select').value;
-    const price = Math.round(activePreviewTheme.price * LICENSE_MULTIPLIERS[license].mult);
-    document.getElementById('modal-price').textContent = `$${price}`;
+    const price = calculateItemPrice(activePreviewTheme.price, license);
+    document.getElementById('modal-price').textContent = formatPrice(price);
 }
 
 function copyModalCommand() {
     const cmd = document.getElementById('modal-pip-cmd').textContent;
     copyText(cmd, 'Install command copied!');
+}
+
+function buyOrAddTheme(themeId, licenseKey = 'single') {
+    const theme = THEMES.find(t => t.id === themeId);
+    if (!theme || theme.available === false) return;
+
+    if (theme.polarUrl) {
+        window.open(theme.polarUrl, '_blank', 'noopener,noreferrer');
+        showToast(`Opening Polar checkout for ${theme.name}`);
+        return;
+    }
+
+    addToCart(themeId, licenseKey);
 }
 
 function addToCart(themeId, licenseKey = 'single') {
@@ -510,8 +584,8 @@ function updateCartUI() {
     let subtotal = 0;
 
     container.innerHTML = cart.map(item => {
-        const itemPrice = Math.round(item.basePrice * LICENSE_MULTIPLIERS[item.license].mult);
-        subtotal += itemPrice;
+        const itemPrice = calculateItemPrice(item.basePrice, item.license);
+        subtotal = Number((subtotal + itemPrice).toFixed(2));
         return `
             <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
                 <div class="flex items-start justify-between gap-2">
@@ -529,16 +603,26 @@ function updateCartUI() {
                         <option value="team" ${item.license === 'team' ? 'selected' : ''}>Team License</option>
                         <option value="enterprise" ${item.license === 'enterprise' ? 'selected' : ''}>Enterprise</option>
                     </select>
-                    <span class="font-extrabold text-slate-900 text-sm">$${itemPrice}</span>
+                    <span class="font-extrabold text-slate-900 text-sm">${formatPrice(itemPrice)}</span>
                 </div>
             </div>
         `;
     }).join('');
 
-    subtotalEl.textContent = `$${subtotal}`;
+    subtotalEl.textContent = formatPrice(subtotal);
 }
 
 function handleCheckout() {
+    const polarItem = cart
+        .map(item => THEMES.find(t => t.id === item.id))
+        .find(theme => theme && theme.polarUrl);
+
+    if (polarItem) {
+        window.open(polarItem.polarUrl, '_blank', 'noopener,noreferrer');
+        showToast(`Opening Polar checkout for ${polarItem.name}`);
+        return;
+    }
+
     const container = document.getElementById('cart-items');
     const total = document.getElementById('cart-subtotal').textContent;
     container.innerHTML = `
