@@ -18,14 +18,21 @@ const LICENSE_MULTIPLIERS = {
 const PRICING_PLANS = {
     single: {
         tier1: '$35.99',
-        tier2: '$79',
-        tier3: '$199'
+        tier2: '$39.99',
+        tier3: '$68.38'
     },
     bundle: {
-        tier1: '$89',
-        tier2: '$189',
-        tier3: '$399'
+        tier1: '$35.99',
+        tier2: '$39.99',
+        tier3: '$68.38'
     }
+};
+const BUNDLE_CONFIG = {
+    name: 'Both Themes Bundle',
+    discountLabel: 'Save 10%',
+    regularPrice: 75.98,
+    bundlePrice: 68.38,
+    polarUrl: 'https://buy.polar.sh/polar_cl_qnEcPfETlY8Qg0Z9tLQI48EPQmVlwLGiUZ9Mf0zq2f8'
 };
 
 const THEMES = [
@@ -36,6 +43,7 @@ const THEMES = [
         version: '0.1.2',
         wheelFile: 'mohtat_sphinx_theme-0.1.2-py3-none-any.whl',
         installCmd: 'pip install mohtat_sphinx_theme-0.1.2-py3-none-any.whl',
+        available: true,
         tagline: 'Flagship Modern Docs',
         description: 'Clean, modern, high-contrast theme with dual light/dark mode, crisp typography, and polished API reference layouts.',
         price: 35.99,
@@ -65,6 +73,7 @@ const THEMES = [
         version: '0.1.2',
         wheelFile: 'hamza_sphinx_theme-0.1.2-py3-none-any.whl',
         installCmd: 'pip install hamza_sphinx_theme-0.1.2-py3-none-any.whl',
+        available: true,
         tagline: 'Developer-First Powerhouse',
         description: 'Sleek developer-focused theme with collapsible multi-level navigation, integrated search, and vibrant syntax highlighting.',
         price: 39.99,
@@ -90,6 +99,7 @@ const THEMES = [
     {
         id: 'kabul',
         name: 'kabul-sphinx-theme',
+        available: false,
         tagline: 'Minimalist & Editorial',
         description: 'Distraction-free editorial layout crafted for SDK guides, engineering handbooks, and readable long-form tutorials.',
         price: 24,
@@ -115,6 +125,7 @@ const THEMES = [
     {
         id: 'aurora',
         name: 'aurora-sphinx-theme',
+        available: false,
         tagline: 'Gradient & Glassmorphism',
         description: 'Eye-catching SaaS documentation theme featuring subtle aurora gradients, interactive tabs, and modern card grids.',
         price: 39,
@@ -140,6 +151,7 @@ const THEMES = [
     {
         id: 'zenith',
         name: 'zenith-sphinx-theme',
+        available: false,
         tagline: 'Enterprise Docs Portal',
         description: 'Multi-product documentation portal built for large organizations managing dozens of versioned APIs and manuals.',
         price: 49,
@@ -165,6 +177,7 @@ const THEMES = [
     {
         id: 'docsify',
         name: 'docsify-sphinx-theme',
+        available: false,
         tagline: 'Ultra-Lightweight Speed',
         description: 'Blazingly fast, ultra-minimal Sphinx theme that renders full API documentation in under 15KB of CSS.',
         price: 19,

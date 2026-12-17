@@ -28,10 +28,16 @@ function getBasePath() {
 }
 
 function formatPrice(amount) {
+    if (typeof amount !== 'number' || Number.isNaN(amount)) {
+        return 'Coming Soon';
+    }
     return Number.isInteger(amount) ? `$${amount}` : `$${amount.toFixed(2)}`;
 }
 
 function calculateItemPrice(basePrice, licenseKey) {
+    if (typeof basePrice !== 'number' || Number.isNaN(basePrice)) {
+        return null;
+    }
     const mult = LICENSE_MULTIPLIERS[licenseKey]?.mult ?? 1;
     const raw = basePrice * mult;
     return Number.isInteger(raw) ? raw : Number(raw.toFixed(2));
@@ -184,9 +190,9 @@ function injectSharedChrome() {
                                     <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
                                     <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
                                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                                    <span class="ml-2 font-mono text-[11px] opacity-70">https://docs.example.com/en/latest/</span>
+                                    <span class="ml-2 font-mono text-[11px] opacity-70">https://sherullah.com/en/latest/</span>
                                 </div>
-                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-500">v2.4 Preview</span>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-500">v0.1.2 Preview</span>
                             </div>
                             <div class="grid md:grid-cols-12 min-h-[220px]">
                                 <div id="modal-docs-sidebar" class="md:col-span-3 p-4 border-b md:border-b-0 md:border-r border-slate-200 bg-slate-50 space-y-2 text-xs">
@@ -200,7 +206,7 @@ function injectSharedChrome() {
                                     <h4 class="text-lg font-bold">Welcome to <span id="modal-preview-name" class="font-mono text-indigo-500">mohtat-sphinx-theme</span></h4>
                                     <p id="modal-preview-desc" class="text-xs sm:text-sm opacity-80 leading-relaxed"></p>
                                     <div class="flex items-center justify-between p-3 rounded-lg bg-slate-900 text-slate-100 font-mono text-xs">
-                                        <span id="modal-pip-cmd">pip install mohtat-sphinx-theme</span>
+                                        <span id="modal-pip-cmd">pip install mohtat_sphinx_theme-0.1.2-py3-none-any.whl</span>
                                         <button onclick="copyModalCommand()" class="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-[11px] text-white transition-colors">Copy</button>
                                     </div>
                                 </div>
@@ -327,14 +333,26 @@ function renderThemeCards(containerId, themeList) {
 
     grid.innerHTML = themeList.map(theme => {
         const isAvailable = theme.available !== false;
-        const installText = theme.installCmd || `pip install ${theme.name}`;
-        const priceText = typeof formatPrice === 'function' ? formatPrice(theme.price) : `$${theme.price}`;
-        const actionLabel = !isAvailable ? 'Coming Soon' : (theme.polarUrl ? 'Buy on Polar' : 'Add to Cart');
+        const installText = theme.installCmd || (theme.wheelFile ? `pip install ${theme.wheelFile}` : `pip install ${theme.name}`);
+        const actionLabel = !isAvailable ? 'Disabled' : (theme.polarUrl ? 'Buy on Polar' : 'Add to Cart');
+
+        const hasPrice = typeof theme.price === 'number' && !Number.isNaN(theme.price);
+        const priceBadge = !isAvailable
+            ? `<span class="text-xs font-semibold text-slate-400">Unavailable</span>`
+            : hasPrice
+                ? `<span class="font-extrabold text-lg text-slate-900">${formatPrice(theme.price)}</span>`
+                : `<span class="text-xs font-semibold text-slate-500">Polar Checkout</span>`;
+
+        const cardClasses = isAvailable
+            ? 'bg-white border-slate-200 shadow-sm hover:shadow-lg hover:border-indigo-200'
+            : 'bg-slate-100/90 border-slate-200/70 shadow-none opacity-40 grayscale contrast-75 select-none cursor-not-allowed';
+
+        const contentClasses = isAvailable ? '' : 'pointer-events-none';
 
         return `
-        <article class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm transition-all flex flex-col ${isAvailable ? 'hover:shadow-lg hover:border-indigo-200' : 'opacity-60 grayscale-[35%] select-none'}">
-            <div class="relative h-44 bg-gradient-to-br ${theme.previewBg} p-4 border-b border-slate-200/80 overflow-hidden ${isAvailable ? 'cursor-pointer' : 'cursor-not-allowed'}" ${isAvailable ? `onclick="openPreviewModal('${theme.id}')"` : ''}>
-                <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isAvailable ? theme.badgeColor : 'bg-slate-700 text-slate-100'} shadow-sm">${isAvailable ? theme.badge : 'Disabled'}</span>
+        <article aria-disabled="${!isAvailable}" class="group rounded-2xl border overflow-hidden transition-all flex flex-col ${cardClasses}">
+            <div class="relative h-44 bg-gradient-to-br ${theme.previewBg} p-4 border-b border-slate-200/80 overflow-hidden ${contentClasses} ${isAvailable ? 'cursor-pointer' : ''}" ${isAvailable ? `onclick="openPreviewModal('${theme.id}')"` : ''}>
+                <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isAvailable ? theme.badgeColor : 'bg-slate-600 text-white'} shadow-sm">${isAvailable ? theme.badge : 'Disabled'}</span>
                 <div class="h-full rounded-lg border ${theme.previewDark ? 'border-slate-700 bg-slate-900/90 text-slate-200' : 'border-slate-200 bg-white/95 text-slate-800'} shadow-md flex flex-col overflow-hidden ${isAvailable ? 'transform group-hover:-translate-y-1 transition-transform duration-300' : ''}">
                     <div class="px-2.5 py-1.5 border-b ${theme.previewDark ? 'border-slate-700 bg-slate-800' : 'border-slate-100 bg-slate-50'} flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-rose-400"></span>
@@ -361,13 +379,13 @@ function renderThemeCards(containerId, themeList) {
                 </div>
             </div>
 
-            <div class="p-5 flex-1 flex flex-col">
+            <div class="p-5 flex-1 flex flex-col ${contentClasses}">
                 <div class="flex items-start justify-between gap-2">
                     <div>
                         <h3 class="font-mono font-bold text-sm sm:text-base text-slate-900 ${isAvailable ? 'group-hover:text-indigo-600 transition-colors' : ''}">${theme.name}</h3>
                         <p class="text-xs text-slate-500 font-medium">${theme.tagline}</p>
                     </div>
-                    <span class="font-extrabold text-lg text-slate-900">${priceText}</span>
+                    ${priceBadge}
                 </div>
                 <p class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed flex-1">${theme.description}</p>
 
@@ -382,13 +400,13 @@ function renderThemeCards(containerId, themeList) {
 
                 <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-2 gap-2.5">
                     <button
-                        ${isAvailable ? `onclick="openPreviewModal('${theme.id}')"` : 'disabled aria-disabled="true"'}
+                        ${isAvailable ? `onclick="openPreviewModal('${theme.id}')"` : 'disabled tabindex="-1" aria-disabled="true"'}
                         class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs font-semibold transition-colors ${isAvailable ? 'hover:bg-slate-50' : 'opacity-50 cursor-not-allowed'}"
                     >
                         Live Preview
                     </button>
                     <button
-                        ${isAvailable ? `onclick="buyOrAddTheme('${theme.id}', 'single')"` : 'disabled aria-disabled="true"'}
+                        ${isAvailable ? `onclick="buyOrAddTheme('${theme.id}', 'single')"` : 'disabled tabindex="-1" aria-disabled="true"'}
                         class="px-3 py-2.5 rounded-xl text-white text-xs font-semibold shadow-sm transition-colors ${isAvailable ? 'bg-indigo-600 hover:bg-indigo-700' : 'bg-slate-400 cursor-not-allowed'}"
                     >
                         ${actionLabel}
@@ -399,7 +417,6 @@ function renderThemeCards(containerId, themeList) {
         `;
     }).join('');
 }
-
 
 function openPreviewModal(themeId) {
     activePreviewTheme = THEMES.find(t => t.id === themeId);
@@ -434,7 +451,12 @@ function openPreviewModal(themeId) {
 
     document.getElementById('modal-preview-name').textContent = activePreviewTheme.name;
     document.getElementById('modal-preview-desc').textContent = activePreviewTheme.description;
-    document.getElementById('modal-pip-cmd').textContent = `pip install ${activePreviewTheme.name}`;
+    document.getElementById('modal-pip-cmd').textContent =
+        activePreviewTheme.installCmd ||
+        (activePreviewTheme.wheelFile
+            ? `pip install ${activePreviewTheme.wheelFile}`
+            : `pip install ${activePreviewTheme.name}`);
+
     document.getElementById('modal-license-select').value = 'single';
 
     const addBtn = document.getElementById('modal-add-btn');
@@ -585,13 +607,14 @@ function updateCartUI() {
 
     container.innerHTML = cart.map(item => {
         const itemPrice = calculateItemPrice(item.basePrice, item.license);
-        subtotal = Number((subtotal + itemPrice).toFixed(2));
+        const numericPrice = typeof itemPrice === 'number' ? itemPrice : 0;
+        subtotal = Number((subtotal + numericPrice).toFixed(2));
         return `
             <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
                 <div class="flex items-start justify-between gap-2">
                     <div>
                         <div class="font-mono font-bold text-sm text-slate-900">${item.name}</div>
-                        <div class="text-xs text-slate-500">Digital Download + PyPI Key</div>
+                        <div class="text-xs text-slate-500">Polar Wheel Download (.whl)</div>
                     </div>
                     <button onclick="removeFromCart('${item.id}')" class="text-slate-400 hover:text-rose-500 transition-colors" aria-label="Remove item">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
