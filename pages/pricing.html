@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing & Licenses — SphinxForge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+    <div id="site-header"></div>
+
+    <section class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Simple Licensing</span>
+            <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">One-Time Purchase. Lifetime Value.</h1>
+            <p class="mt-3 text-slate-600">No recurring subscriptions required. Upgrade your documentation stack today.</p>
+
+            <div class="mt-6 inline-flex items-center p-1 rounded-xl bg-slate-200/80 border border-slate-300/60">
+                <button id="billing-single" onclick="setPricingView('single')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all">Per Theme</button>
+                <button id="billing-bundle" onclick="setPricingView('bundle')" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">All-Access Bundle <span class="text-emerald-600 ml-1">Save 40%</span></button>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+            <div class="p-8 rounded-2xl bg-white border border-slate-200 flex flex-col">
+                <h2 class="text-lg font-bold text-slate-900">Single Project</h2>
+                <p class="text-sm text-slate-500 mt-1">Ideal for solo developers &amp; open-source packages.</p>
+                <div class="mt-6 flex items-baseline gap-1">
+                    <span id="price-tier-1" class="text-4xl font-extrabold text-slate-900">$29</span>
+                    <span class="text-xs text-slate-500 font-medium">/ one-time</span>
+                </div>
+                <ul class="mt-6 space-y-3 text-sm text-slate-600 flex-1">
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> 1 Sphinx documentation site</li>
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Light &amp; Dark mode included</li>
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> 1 year of updates &amp; support</li>
+                </ul>
+                <button onclick="addToCart('mohtat', 'single')" class="mt-8 w-full py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-semibold text-sm transition-colors">
+                    Choose Single License
+                </button>
+            </div>
+
+            <div class="p-8 rounded-2xl bg-slate-900 text-white border border-indigo-500/50 shadow-xl flex flex-col relative">
+                <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500 text-white text-[10px] font-bold uppercase tracking-wider shadow-sm">Most Popular</span>
+                <h2 class="text-lg font-bold">Team License</h2>
+                <p class="text-sm text-slate-400 mt-1">For growing startups &amp; engineering teams.</p>
+                <div class="mt-6 flex items-baseline gap-1">
+                    <span id="price-tier-2" class="text-4xl font-extrabold text-white">$79</span>
+                    <span class="text-xs text-slate-400 font-medium">/ one-time</span>
+                </div>
+                <ul class="mt-6 space-y-3 text-sm text-slate-300 flex-1">
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Up to 10 documentation projects</li>
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Full SCSS/CSS source files</li>
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Lifetime updates &amp; priority email</li>
+                </ul>
+                <button onclick="addToCart('mohtat', 'team')" class="mt-8 w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-sm transition-colors">
+                    Get Team License
+                </button>
+            </div>
+
+            <div class="p-8 rounded-2xl bg-white border border-slate-200 flex flex-col">
+                <h2 class="text-lg font-bold text-slate-900">Enterprise Bundle</h2>
+                <p class="text-sm text-slate-500 mt-1">Unlimited internal &amp; client deployments.</p>
+                <div class="mt-6 flex items-baseline gap-1">
+                    <span id="price-tier-3" class="text-4xl font-extrabold text-slate-900">$199</span>
+                    <span class="text-xs text-slate-500 font-medium">/ one-time</span>
+                </div>
+                <ul class="mt-6 space-y-3 text-sm text-slate-600 flex-1">
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Unlimited projects &amp; domains</li>
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Commercial resale / white-label rights</li>
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Dedicated Slack/Discord support</li>
+                </ul>
+                <button onclick="addToCart('hamza', 'enterprise')" class="mt-8 w-full py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-semibold text-sm transition-colors">
+                    Buy Enterprise
+                </button>
+            </div>
+        </div>
+    </section>
+    <div id="site-footer"></div>
+    <div id="site-overlays"></div>
+    <script src="../assets/js/catalog.js"></script>
+    <script src="../assets/js/store.js"></script>
+    <script>
+        injectSharedChrome();
+    </script>
+        <script>
+        function setPricingView(mode) {
+            const singleBtn = document.getElementById('billing-single');
+            const bundleBtn = document.getElementById('billing-bundle');
+            const plan = PRICING_PLANS[mode] || PRICING_PLANS.single;
+            document.getElementById('price-tier-1').textContent = plan.tier1;
+            document.getElementById('price-tier-2').textContent = plan.tier2;
+            document.getElementById('price-tier-3').textContent = plan.tier3;
+
+            if (mode === 'bundle') {
+                bundleBtn.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all';
+                singleBtn.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+            } else {
+                singleBtn.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all';
+                bundleBtn.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+            }
+        }
+    </script>
+
+</body>
+</html>

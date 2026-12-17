@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features — SphinxForge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+    <div id="site-header"></div>
+
+    <section class="py-16 sm:py-24 bg-white border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Why Choose SphinxForge</span>
+                <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">Built for Serious Documentation Teams</h1>
+                <p class="mt-3 text-slate-600">Every theme is crafted with strict semantic HTML, zero bloat, and seamless Python tooling integration.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-indigo-200 hover:shadow-sm transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h2 class="font-bold text-slate-900 text-base">Sphinx 7+ &amp; 8+ Compatible</h2>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">Tested continuously against modern Sphinx, MyST Markdown, autodoc, and Read the Docs build pipelines.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-indigo-200 hover:shadow-sm transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h2 class="font-bold text-slate-900 text-base">Responsive Mobile-First</h2>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">Collapsible sidebars, smooth slide-over navigation, and readable code blocks across desktop, tablet, and phone.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-indigo-200 hover:shadow-sm transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+                    </div>
+                    <h2 class="font-bold text-slate-900 text-base">Built-in SEO &amp; Accessibility</h2>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">WCAG AA color contrast, keyboard navigation, OpenGraph metadata, and semantic landmarks out of the box.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-indigo-200 hover:shadow-sm transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h2 class="font-bold text-slate-900 text-base">Fast Static Builds</h2>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">Lightweight CSS &amp; vanilla JS bundle with zero heavy framework runtime so your docs load in milliseconds.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-indigo-200 hover:shadow-sm transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+                    </div>
+                    <h2 class="font-bold text-slate-900 text-base">Customizable CSS Variables</h2>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">Match your brand colors, fonts, border radii, and dark mode palettes directly from <code class="font-mono text-xs bg-white px-1 rounded border border-slate-200">conf.py</code>.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-indigo-200 hover:shadow-sm transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    </div>
+                    <h2 class="font-bold text-slate-900 text-base">Dedicated Support</h2>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">Direct access to the theme authors for setup assistance, custom template hooks, and bug fixes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div id="site-footer"></div>
+    <div id="site-overlays"></div>
+    <script src="../assets/js/catalog.js"></script>
+    <script src="../assets/js/store.js"></script>
+    <script>
+        injectSharedChrome();
+    </script>
+    
+</body>
+</html>

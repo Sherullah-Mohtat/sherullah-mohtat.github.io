@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Themes Catalog — SphinxForge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+    <div id="site-header"></div>
+
+    <section class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Theme Marketplace</span>
+                <h1 class="mt-1 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">All Sphinx Themes</h1>
+                <p class="mt-2 text-slate-600 max-w-2xl">Filter and preview <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">mohtat-sphinx-theme</code>, <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">hamza-sphinx-theme</code>, and more.</p>
+            </div>
+            <div class="relative w-full md:w-72">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                </svg>
+                <input id="catalog-search" type="text" placeholder="Filter by name or feature..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow">
+            </div>
+        </div>
+
+        <div id="filter-buttons" class="flex flex-wrap gap-2 mb-8">
+            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold transition-all bg-slate-900 text-white shadow-sm">All Themes</button>
+            <button data-filter="minimalist" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-slate-300">Minimalist</button>
+            <button data-filter="technical" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-slate-300">Technical</button>
+            <button data-filter="dark-mode" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-slate-300">Dark Mode</button>
+            <button data-filter="enterprise" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-slate-300">Enterprise</button>
+        </div>
+
+        <div id="theme-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"></div>
+
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300">
+            <svg class="w-12 h-12 text-slate-300 mx-auto mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <h3 class="text-base font-semibold text-slate-800">No themes match your search</h3>
+            <p class="text-sm text-slate-500 mt-1">Try clearing your filters or searching for "mohtat" or "hamza".</p>
+            <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">Reset Filters</button>
+        </div>
+    </section>
+    <div id="site-footer"></div>
+    <div id="site-overlays"></div>
+    <script src="../assets/js/catalog.js"></script>
+    <script src="../assets/js/store.js"></script>
+    <script>
+        injectSharedChrome();
+    </script>
+        <script>
+        let activeFilter = 'all';
+        let searchQuery = '';
+
+        function updateCatalogGrid() {
+            const emptyState = document.getElementById('empty-state');
+            const filtered = THEMES.filter(t => {
+                const matchesCategory = activeFilter === 'all' || t.categories.includes(activeFilter);
+                const q = searchQuery.toLowerCase().trim();
+                const matchesSearch = !q || t.name.toLowerCase().includes(q) || t.description.toLowerCase().includes(q) || t.tagline.toLowerCase().includes(q);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                document.getElementById('theme-grid').innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+            renderThemeCards('theme-grid', filtered);
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-slate-300';
+                });
+                btn.className = 'filter-btn active px-4 py-2 rounded-full text-xs font-semibold transition-all bg-slate-900 text-white shadow-sm';
+                activeFilter = btn.dataset.filter;
+                updateCatalogGrid();
+            });
+        });
+
+        document.getElementById('catalog-search').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            updateCatalogGrid();
+        });
+
+        function resetFilters() {
+            activeFilter = 'all';
+            searchQuery = '';
+            document.getElementById('catalog-search').value = '';
+            document.querySelectorAll('.filter-btn').forEach((b, i) => {
+                b.className = i === 0
+                    ? 'filter-btn active px-4 py-2 rounded-full text-xs font-semibold transition-all bg-slate-900 text-white shadow-sm'
+                    : 'filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-slate-300';
+            });
+            updateCatalogGrid();
+        }
+
+        updateCatalogGrid();
+    </script>
+
+</body>
+</html>

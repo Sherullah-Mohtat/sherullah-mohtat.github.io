@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ & Support — SphinxForge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+    <div id="site-header"></div>
+
+    <section class="py-16 sm:py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Help Center</span>
+                <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">Frequently Asked Questions</h1>
+                <p class="mt-2 text-slate-600">Everything you need to know about installation, updates, and licensing.</p>
+            </div>
+
+            <div class="space-y-3" id="faq-container">
+                <div class="faq-item border border-slate-200 rounded-xl bg-slate-50/60 overflow-hidden">
+                    <button class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between font-semibold text-sm sm:text-base text-slate-900">
+                        <span>How do I install mohtat-sphinx-theme or hamza-sphinx-theme?</span>
+                        <svg class="faq-icon w-5 h-5 text-slate-500 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content px-5 text-sm text-slate-600 leading-relaxed">
+                        <div class="pb-4">After purchase, you receive a private pip wheel and repository access key. Simply run <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">pip install mohtat-sphinx-theme</code> and set <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">html_theme = "mohtat_sphinx_theme"</code> inside your <code class="font-mono text-xs">conf.py</code>.</div>
+                    </div>
+                </div>
+                <div class="faq-item border border-slate-200 rounded-xl bg-slate-50/60 overflow-hidden">
+                    <button class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between font-semibold text-sm sm:text-base text-slate-900">
+                        <span>Are these themes compatible with Read the Docs and GitHub Pages?</span>
+                        <svg class="faq-icon w-5 h-5 text-slate-500 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content px-5 text-sm text-slate-600 leading-relaxed">
+                        <div class="pb-4">Yes! Every theme compiles to pure static HTML, CSS, and vanilla JavaScript, making deployment effortless on Read the Docs, GitHub Pages, Netlify, Vercel, or any S3 bucket.</div>
+                    </div>
+                </div>
+                <div class="faq-item border border-slate-200 rounded-xl bg-slate-50/60 overflow-hidden">
+                    <button class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between font-semibold text-sm sm:text-base text-slate-900">
+                        <span>Do I get future updates when Sphinx releases new versions?</span>
+                        <svg class="faq-icon w-5 h-5 text-slate-500 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content px-5 text-sm text-slate-600 leading-relaxed">
+                        <div class="pb-4">Absolutely. Single licenses include 12 months of updates, while Team and Enterprise licenses include lifetime compatibility updates for all future Sphinx releases.</div>
+                    </div>
+                </div>
+                <div class="faq-item border border-slate-200 rounded-xl bg-slate-50/60 overflow-hidden">
+                    <button class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between font-semibold text-sm sm:text-base text-slate-900">
+                        <span>What is your refund policy?</span>
+                        <svg class="faq-icon w-5 h-5 text-slate-500 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content px-5 text-sm text-slate-600 leading-relaxed">
+                        <div class="pb-4">We offer a no-questions-asked 14-day money-back guarantee. If a theme doesn't fit your documentation workflow, just reply to your receipt email for a full refund.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div id="site-footer"></div>
+    <div id="site-overlays"></div>
+    <script src="../assets/js/catalog.js"></script>
+    <script src="../assets/js/store.js"></script>
+    <script>
+        injectSharedChrome();
+    </script>
+        <script>
+        document.querySelectorAll('.faq-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const item = trigger.closest('.faq-item');
+                const wasActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!wasActive) item.classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
