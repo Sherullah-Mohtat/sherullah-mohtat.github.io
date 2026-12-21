@@ -10,9 +10,13 @@ const SITE_CONFIG = {
 };
 
 const LICENSE_MULTIPLIERS = {
-    single: { label: 'Single Project', mult: 1 },
-    team: { label: 'Team License', mult: 2.5 },
-    enterprise: { label: 'Enterprise', mult: 5 }
+  unlimited: {
+    id: "unlimited",
+    label: "Unlimited Projects License (No Resale)",
+    multiplier: 1,
+    badge: "1x One-Time",
+    summary: "Unlimited projects, no resale or redistribution."
+  }
 };
 
 const PRICING_PLANS = {

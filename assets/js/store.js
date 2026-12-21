@@ -1,6 +1,7 @@
 // SphinxForge Shared Storefront Logic (Cart persistence via localStorage, Live Preview Modal, Polar Checkout, Nav & Footer)
 
 const CART_STORAGE_KEY = 'sphinxforge_cart_v1';
+const LICENSE_LABEL = 'Unlimited Projects (No Resale)';
 
 let cart = loadCartFromStorage();
 let activePreviewTheme = null;
@@ -34,11 +35,12 @@ function formatPrice(amount) {
     return Number.isInteger(amount) ? `$${amount}` : `$${amount.toFixed(2)}`;
 }
 
-function calculateItemPrice(basePrice, licenseKey) {
+function calculateItemPrice(basePrice, licenseKey = 'unlimited') {
     if (typeof basePrice !== 'number' || Number.isNaN(basePrice)) {
         return null;
     }
-    const mult = LICENSE_MULTIPLIERS[licenseKey]?.mult ?? 1;
+    const multipliers = typeof LICENSE_MULTIPLIERS === 'object' && LICENSE_MULTIPLIERS ? LICENSE_MULTIPLIERS : null;
+    const mult = multipliers?.[licenseKey]?.mult ?? 1;
     const raw = basePrice * mult;
     return Number.isInteger(raw) ? raw : Number(raw.toFixed(2));
 }
@@ -144,8 +146,8 @@ function injectSharedChrome() {
                     <div class="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
                         <p>&copy; ${SITE_CONFIG.copyrightYear} SphinxForge. All rights reserved.</p>
                         <div class="flex items-center gap-5">
-                            <a href="${base}pages/faq.html" class="hover:text-white transition-colors">Terms</a>
-                            <a href="${base}pages/faq.html" class="hover:text-white transition-colors">Privacy</a>
+                            <a href="${base}pages/terms.html" class="hover:text-white transition-colors">Terms</a>
+                            <a href="${base}pages/privacy.html" class="hover:text-white transition-colors">Privacy</a>
                             <a href="${base}pages/themes.html" class="hover:text-white transition-colors">Catalog</a>
                             <a href="${base}pages/pricing.html" class="hover:text-white transition-colors">Licenses</a>
                         </div>
@@ -219,11 +221,9 @@ function injectSharedChrome() {
                                 <ul id="modal-features" class="grid sm:grid-cols-2 gap-2 text-xs text-slate-700"></ul>
                             </div>
                             <div class="md:col-span-5 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-                                <label class="block text-xs font-semibold text-slate-700">Select License Tier</label>
+                                <label class="block text-xs font-semibold text-slate-700">License Scope</label>
                                 <select id="modal-license-select" onchange="updateModalPrice()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                    <option value="single">Single Project License (1x)</option>
-                                    <option value="team">Team License — Up to 10 Projects (2.5x)</option>
-                                    <option value="enterprise">Enterprise Unlimited License (5x)</option>
+                                    <option value="unlimited" selected>Unlimited Projects (No Resale)</option>
                                 </select>
                                 <div class="flex items-center justify-between pt-2">
                                     <span id="modal-price" class="text-2xl font-extrabold text-slate-900">$35.99</span>
@@ -255,7 +255,7 @@ function injectSharedChrome() {
                         <button id="checkout-btn" onclick="handleCheckout()" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition-colors disabled:opacity-50">
                             Proceed to Polar Checkout
                         </button>
-                        <p class="text-[11px] text-center text-slate-500">Processed via Polar with instant repo &amp; license access.</p>
+                        <p class="text-[11px] text-center text-slate-500">One-time per-version purchase via Polar. All sales final once delivered.</p>
                     </div>
                 </div>
             </div>
@@ -406,7 +406,7 @@ function renderThemeCards(containerId, themeList) {
                         Live Preview
                     </button>
                     <button
-                        ${isAvailable ? `onclick="buyOrAddTheme('${theme.id}', 'single')"` : 'disabled tabindex="-1" aria-disabled="true"'}
+                        ${isAvailable ? `onclick="buyOrAddTheme('${theme.id}', 'unlimited')"` : 'disabled tabindex="-1" aria-disabled="true"'}
                         class="px-3 py-2.5 rounded-xl text-white text-xs font-semibold shadow-sm transition-colors ${isAvailable ? 'bg-indigo-600 hover:bg-indigo-700' : 'bg-slate-400 cursor-not-allowed'}"
                     >
                         ${actionLabel}
@@ -457,7 +457,7 @@ function openPreviewModal(themeId) {
             ? `pip install ${activePreviewTheme.wheelFile}`
             : `pip install ${activePreviewTheme.name}`);
 
-    document.getElementById('modal-license-select').value = 'single';
+    document.getElementById('modal-license-select').value = 'unlimited';
 
     const addBtn = document.getElementById('modal-add-btn');
     addBtn.textContent = activePreviewTheme.polarUrl ? 'Buy on Polar' : 'Add to Cart';
@@ -470,7 +470,7 @@ function openPreviewModal(themeId) {
     `).join('');
 
     addBtn.onclick = () => {
-        const license = document.getElementById('modal-license-select').value;
+        const license = document.getElementById('modal-license-select').value || 'unlimited';
         buyOrAddTheme(activePreviewTheme.id, license);
         closePreviewModal();
     };
@@ -522,7 +522,7 @@ function applyPreviewMode() {
 
 function updateModalPrice() {
     if (!activePreviewTheme) return;
-    const license = document.getElementById('modal-license-select').value;
+    const license = document.getElementById('modal-license-select').value || 'unlimited';
     const price = calculateItemPrice(activePreviewTheme.price, license);
     document.getElementById('modal-price').textContent = formatPrice(price);
 }
@@ -532,7 +532,7 @@ function copyModalCommand() {
     copyText(cmd, 'Install command copied!');
 }
 
-function buyOrAddTheme(themeId, licenseKey = 'single') {
+function buyOrAddTheme(themeId, licenseKey = 'unlimited') {
     const theme = THEMES.find(t => t.id === themeId);
     if (!theme || theme.available === false) return;
 
@@ -545,16 +545,16 @@ function buyOrAddTheme(themeId, licenseKey = 'single') {
     addToCart(themeId, licenseKey);
 }
 
-function addToCart(themeId, licenseKey = 'single') {
+function addToCart(themeId, licenseKey = 'unlimited') {
     const theme = THEMES.find(t => t.id === themeId);
     if (!theme) return;
 
     const existing = cart.find(item => item.id === themeId);
     if (existing) {
-        existing.license = licenseKey;
-        showToast(`Updated ${theme.name} license to ${LICENSE_MULTIPLIERS[licenseKey].label}`);
+        existing.license = 'unlimited';
+        showToast(`${theme.name} is already in your cart (${LICENSE_LABEL})`);
     } else {
-        cart.push({ id: theme.id, name: theme.name, basePrice: theme.price, license: licenseKey });
+        cart.push({ id: theme.id, name: theme.name, basePrice: theme.price, license: 'unlimited' });
         showToast(`Added ${theme.name} to your cart`);
     }
     saveCartToStorage();
@@ -566,15 +566,6 @@ function removeFromCart(themeId) {
     cart = cart.filter(item => item.id !== themeId);
     saveCartToStorage();
     updateCartUI();
-}
-
-function changeCartLicense(themeId, newLicense) {
-    const item = cart.find(i => i.id === themeId);
-    if (item) {
-        item.license = newLicense;
-        saveCartToStorage();
-        updateCartUI();
-    }
 }
 
 function updateCartUI() {
@@ -606,7 +597,7 @@ function updateCartUI() {
     let subtotal = 0;
 
     container.innerHTML = cart.map(item => {
-        const itemPrice = calculateItemPrice(item.basePrice, item.license);
+        const itemPrice = calculateItemPrice(item.basePrice, item.license || 'unlimited');
         const numericPrice = typeof itemPrice === 'number' ? itemPrice : 0;
         subtotal = Number((subtotal + numericPrice).toFixed(2));
         return `
@@ -614,18 +605,14 @@ function updateCartUI() {
                 <div class="flex items-start justify-between gap-2">
                     <div>
                         <div class="font-mono font-bold text-sm text-slate-900">${item.name}</div>
-                        <div class="text-xs text-slate-500">Polar Wheel Download (.whl)</div>
+                        <div class="text-xs text-slate-500">Polar Wheel Download (.whl) · One-time per version</div>
                     </div>
                     <button onclick="removeFromCart('${item.id}')" class="text-slate-400 hover:text-rose-500 transition-colors" aria-label="Remove item">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                     </button>
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                    <select onchange="changeCartLicense('${item.id}', this.value)" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-700">
-                        <option value="single" ${item.license === 'single' ? 'selected' : ''}>Single Project</option>
-                        <option value="team" ${item.license === 'team' ? 'selected' : ''}>Team License</option>
-                        <option value="enterprise" ${item.license === 'enterprise' ? 'selected' : ''}>Enterprise</option>
-                    </select>
+                    <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-medium">${LICENSE_LABEL}</span>
                     <span class="font-extrabold text-slate-900 text-sm">${formatPrice(itemPrice)}</span>
                 </div>
             </div>
@@ -654,7 +641,7 @@ function handleCheckout() {
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
             </div>
             <h4 class="text-xl font-bold text-slate-900">Order Confirmed!</h4>
-            <p class="text-sm text-slate-600">Thank you for your demo purchase of <strong>${total}</strong>. Your private pip installation keys and zip downloads are ready.</p>
+            <p class="text-sm text-slate-600">Thank you for your purchase of <strong>${total}</strong>. Your Polar receipt and <code>.whl</code> package download are ready.</p>
             <button onclick="resetAfterCheckout()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">Continue Browsing</button>
         </div>
     `;
