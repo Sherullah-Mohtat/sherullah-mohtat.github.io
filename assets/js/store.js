@@ -149,7 +149,7 @@ function injectSharedChrome() {
                             <a href="${base}pages/terms.html" class="hover:text-white transition-colors">Terms</a>
                             <a href="${base}pages/privacy.html" class="hover:text-white transition-colors">Privacy</a>
                             <a href="${base}pages/themes.html" class="hover:text-white transition-colors">Catalog</a>
-                            <a href="${base}pages/pricing.html" class="hover:text-white transition-colors">Licenses</a>
+                            <a href="${base}pages/license.html" class="hover:text-white transition-colors">Licenses</a>
                         </div>
                     </div>
                 </div>
