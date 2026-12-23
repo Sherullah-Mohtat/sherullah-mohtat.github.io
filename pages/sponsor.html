@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sponsor SphinxForge</title>
+    <meta name="description" content="Support SphinxForge and Sherullah's Python Sphinx documentation themes via PayPal.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+    <div id="site-header"></div>
+
+    <section class="relative overflow-hidden bg-white border-b border-slate-200/80 hero-grid">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-semibold mb-4">
+                Support the mission
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+                Sponsor SphinxForge
+            </h1>
+            <div class="mt-4 flex items-start gap-4 max-w-3xl">
+                <img
+                    src="../assets/images/favicon.jpg"
+                    alt="Sherullah"
+                    class="w-10 h-10 rounded-full object-cover object-top border border-slate-200 shadow-sm shrink-0 mt-1"
+                >
+                <p class="text-base text-slate-600 leading-relaxed">
+                    SphinxForge is built by <strong class="text-slate-900">Sherullah</strong> to craft modern, accessible Python documentation themes—including <code class="font-mono text-sm font-medium text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded">mohtat-sphinx-theme</code>, <code class="font-mono text-sm font-medium text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">hamza-sphinx-theme</code>, and <code class="font-mono text-sm font-medium text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded">kabul-sphinx-theme</code>—alongside practical Sphinx guides and real-world examples.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
+        <div class="grid md:grid-cols-12 gap-6 items-stretch">
+            <!-- Left column -->
+            <section class="md:col-span-7 p-6 sm:p-8 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex flex-col">
+                <h2 class="text-xl font-bold text-slate-900">Why Your Sponsorship Matters</h2>
+                <p class="mt-2 text-sm text-slate-600 leading-relaxed">Your support helps me:</p>
+                <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600 leading-relaxed">
+                    <li>Maintain Sphinx 7+ &amp; 8+ compatibility and live documentation previews</li>
+                    <li>Cover hosting, domain, build tooling, and testing costs</li>
+                    <li>Keep free docs examples, starter configs, and guides accessible</li>
+                    <li>Prototype new themes, accessibility polish, and developer workflows</li>
+                </ul>
+
+                <div class="mt-auto pt-8 text-center">
+                    <form action="https://www.paypal.com/donate" method="post" target="_top" class="inline-block">
+                        <input type="hidden" name="business" value="Q22TZCCK8GFTC" />
+                        <input type="hidden" name="no_recurring" value="0" />
+                        <input type="hidden" name="item_name" value="Thank you for supporting my educational project! Your contribution helps me create more project-based tutorials." />
+                        <input type="hidden" name="currency_code" value="USD" />
+                        <input
+                            type="image"
+                            src="https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif"
+                            border="0"
+                            name="submit"
+                            title="PayPal - The safer, easier way to pay online!"
+                            alt="Donate with PayPal button"
+                            class="max-w-full h-auto mx-auto rounded-lg hover:opacity-95 transition-opacity"
+                        />
+                        <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1" />
+                    </form>
+                </div>
+            </section>
+
+            <!-- Right column -->
+            <section class="md:col-span-5 p-6 sm:p-8 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex flex-col justify-between gap-6">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">What Sponsors Receive</h2>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">As a thank you, sponsors may receive:</p>
+                    <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600 leading-relaxed">
+                        <li>Name or company logo listed on this page (optional)</li>
+                        <li>Early previews of upcoming Sphinx themes and demos</li>
+                        <li>Ability to suggest docs patterns, components, or ideas</li>
+                        <li>Special acknowledgments in select release notes</li>
+                    </ul>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600 leading-relaxed space-y-1.5">
+                    <p class="font-semibold text-slate-900 text-sm">Transparency</p>
+                    <p>
+                        Sponsorship contributions are optional tips and are used for hosting, tools, and R&amp;D. Theme wheel (<code class="font-mono text-[11px] bg-white border border-slate-200 px-1 py-0.5 rounded">.whl</code>) licenses remain separate per-version purchases on Polar.
+                    </p>
+                </div>
+            </section>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 text-sm text-slate-600">
+            <p>
+                Have a question or a custom sponsorship idea?
+                <a href="https://sherullah.home.blog/" target="_blank" rel="noopener noreferrer" class="font-semibold text-indigo-600 hover:text-indigo-700 underline underline-offset-2">Get in touch</a>.
+            </p>
+            <div class="flex items-center gap-5">
+                <a href="./license.html" class="font-medium text-slate-600 hover:text-slate-900">Licenses</a>
+                <a href="../index.html" class="font-medium text-slate-600 hover:text-slate-900">&larr; Back to Home</a>
+            </div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <div id="site-overlays"></div>
+
+    <script src="../assets/js/catalog.js"></script>
+    <script src="../assets/js/store.js"></script>
+    <script>
+        injectSharedChrome();
+    </script>
+</body>
+</html>

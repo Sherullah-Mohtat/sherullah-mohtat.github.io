@@ -45,7 +45,22 @@ function calculateItemPrice(basePrice, licenseKey = 'unlimited') {
     return Number.isInteger(raw) ? raw : Number(raw.toFixed(2));
 }
 
+function injectFavicon() {
+    const base = getBasePath();
+    const iconHref = `${base}assets/images/favicon.jpg`;
+
+    let link = document.querySelector("link[rel='icon']");
+    if (!link) {
+        link = document.createElement('link');
+        link.rel = 'icon';
+        document.head.appendChild(link);
+    }
+    link.type = 'image/jpeg';
+    link.href = iconHref;
+}
+
 function injectSharedChrome() {
+    injectFavicon();
     const base = getBasePath();
     const headerMount = document.getElementById('site-header');
     const footerMount = document.getElementById('site-footer');
@@ -150,6 +165,7 @@ function injectSharedChrome() {
                             <a href="${base}pages/privacy.html" class="hover:text-white transition-colors">Privacy</a>
                             <a href="${base}pages/themes.html" class="hover:text-white transition-colors">Catalog</a>
                             <a href="${base}pages/license.html" class="hover:text-white transition-colors">Licenses</a>
+                            <a href="${base}pages/sponsor.html" class="hover:text-white transition-colors">Sponsor</a>
                         </div>
                     </div>
                 </div>
