@@ -159,7 +159,7 @@ function injectSharedChrome() {
                     </div>
 
                     <div class="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-                        <p>&copy; ${SITE_CONFIG.copyrightYear} SphinxForge. All rights reserved.</p>
+                        <p>&copy; ${SITE_CONFIG.copyrightYear} Sherullah. All rights reserved.</p>
                         <div class="flex items-center gap-5">
                             <a href="${base}pages/terms.html" class="hover:text-white transition-colors">Terms</a>
                             <a href="${base}pages/privacy.html" class="hover:text-white transition-colors">Privacy</a>
