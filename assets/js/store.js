@@ -602,9 +602,9 @@ function getCartBundleSummary() {
 
     const codes = typeof DISCOUNT_CODES === 'object' && DISCOUNT_CODES ? DISCOUNT_CODES : {};
     const discountMeta = count >= 3
-        ? (codes[3] || { code: 'KHM153S', percent: 15, label: '15% off' })
+        ? (codes[3] || { code: '', percent: 15, label: '15% off' })
         : count === 2
-            ? (codes[2] || { code: 'KHM102S', percent: 10, label: '10% off' })
+            ? (codes[2] || { code: '', percent: 10, label: '10% off' })
             : null;
 
     const discountPercent = discountMeta ? discountMeta.percent : 0;
@@ -694,8 +694,7 @@ function updateCartUI() {
             if (bannerEl) {
                 bannerEl.classList.remove('hidden');
                 bannerEl.innerHTML = `
-                    <span>Use code <strong class="font-mono">${summary.discountMeta.code}</strong> at Polar checkout</span>
-                    <button type="button" onclick="copyText('${summary.discountMeta.code}', 'Promo code copied!')" class="px-2 py-0.5 rounded bg-emerald-600 text-white font-semibold">Copy</button>
+                    <span> <strong class="font-mono">${summary.discountMeta.code}</strong>  checkout</span>
                 `;
             }
         } else {
@@ -704,7 +703,7 @@ function updateCartUI() {
             if (totalEl) totalEl.textContent = formatPrice(summary.subtotal);
             if (bannerEl) {
                 bannerEl.classList.remove('hidden');
-                bannerEl.innerHTML = `<span>Add 1 more theme to unlock <strong>10% off</strong> (code <strong class="font-mono">KHM102S</strong>).</span>`;
+                bannerEl.innerHTML = `<span>Add 1 more theme to unlock <strong>10% off.</span>`;
             }
         }
 

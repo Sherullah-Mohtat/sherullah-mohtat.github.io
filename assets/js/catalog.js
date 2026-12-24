@@ -41,8 +41,8 @@ const BUNDLE_CONFIG = {
 
 // Matches the discount codes in your Polar dashboard
 const DISCOUNT_CODES = {
-    2: { code: 'KHM102S', percent: 10, label: '10% off' },
-    3: { code: 'KHM153S', percent: 15, label: '15% off' }
+    2: { code: '', percent: 10, label: '10% off' },
+    3: { code: '', percent: 15, label: '15% off' }
 };
 
 // Keys are alphabetically sorted theme IDs joined with '+'
