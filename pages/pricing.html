@@ -1,174 +1,128 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pricing &amp; Licenses — SphinxForge</title>
+    <title>Pricing &amp; Licensing — SphinxForge</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/styles.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                            900: '#312e81',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="../assets/js/catalog.js"></script>
+    <script src="../assets/js/store.js"></script>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+<body class="bg-slate-50 text-slate-900 antialiased flex flex-col min-h-screen">
     <div id="site-header"></div>
 
-    <section class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Simple Licensing</span>
-            <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">One-Time Purchase. Lifetime Value.</h1>
-            <p class="mt-3 text-slate-600">Available now for <span class="font-mono font-semibold text-slate-800">mohtat-sphinx-theme</span> ($35.99) and <span class="font-mono font-semibold text-slate-800">hamza-sphinx-theme</span> ($39.99) via Polar.</p>
-
-            <div class="mt-6 inline-flex items-center p-1 rounded-xl bg-slate-200/80 border border-slate-300/60">
-                <button id="billing-single" onclick="setPricingView('single')" aria-pressed="true" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm ring-1 ring-slate-900/10 transition-all">Per Theme</button>
-                <button id="billing-bundle" onclick="setPricingView('bundle')" aria-pressed="false" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Both Themes Bundle <span class="text-emerald-600 ml-1">Save 10%</span></button>
-            </div>
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+        <div class="text-center max-w-2xl mx-auto space-y-3">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                One-Time Wheel Licensing
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+                Simple, Transparent Pricing
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600">
+                One-time per-theme wheel licenses via Polar — mix and match in your cart for instant bundle savings.
+            </p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-            <div class="p-8 rounded-2xl bg-white border border-slate-200 flex flex-col">
-                <h2 class="text-lg font-bold text-slate-900">mohtat-sphinx-theme</h2>
-                <p class="text-sm text-slate-500 mt-1">v0.1.2 wheel via Polar (<span class="font-mono text-xs">mohtat_sphinx_theme-0.1.2-py3-none-any.whl</span>).</p>
-                <div class="mt-6 flex items-baseline gap-1">
-                    <span id="price-tier-1" class="text-4xl font-extrabold text-slate-900">$35.99</span>
-                    <span class="text-xs text-slate-500 font-medium">/ one-time</span>
-                </div>
-                <ul class="mt-6 space-y-3 text-sm text-slate-600 flex-1">
-                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Dual Light / Dark Mode &amp; API layouts</li>
-                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Sphinx 9+ ready</li>
-                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Instant Polar wheel download</li>
-                </ul>
-                <button id="cta-mohtat" onclick="buyOrAddTheme('mohtat', 'single')" class="mt-8 w-full py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-semibold text-sm transition-colors">
-                    Buy mohtat on Polar ($35.99)
-                </button>
-            </div>
+        <!-- Single-theme info cards rendered from THEMES -->
+        <section id="pricing-cards-grid" class="grid md:grid-cols-3 gap-6"></section>
 
-            <div class="p-8 rounded-2xl bg-slate-900 text-white border border-indigo-500/50 shadow-xl flex flex-col relative">
-                <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500 text-white text-[10px] font-bold uppercase tracking-wider shadow-sm">Bestseller</span>
-                <h2 class="text-lg font-bold">hamza-sphinx-theme</h2>
-                <p class="text-sm text-slate-400 mt-1">v0.1.2 wheel via Polar (<span class="font-mono text-xs">hamza_sphinx_theme-0.1.2-py3-none-any.whl</span>).</p>
-                <div class="mt-6 flex items-baseline gap-1">
-                    <span id="price-tier-2" class="text-4xl font-extrabold text-white">$39.99</span>
-                    <span class="text-xs text-slate-400 font-medium">/ one-time</span>
+        <!-- Single Mix & Match Bundle info card -->
+        <section class="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-indigo-50 p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white">
+                        Mix &amp; Match Cart Bundles
+                    </span>
+                    <h2 class="text-2xl font-extrabold text-slate-900">
+                        Automatic Bundle Savings in Your Cart
+                    </h2>
+                    <p class="text-sm text-slate-600">
+                        Add themes to your cart and the drawer calculates your discount and shows the matching Polar promo code automatically.
+                    </p>
                 </div>
-                <ul class="mt-6 space-y-3 text-sm text-slate-300 flex-1">
-                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Multi-level sidebar &amp; instant search</li>
-                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> MyST Markdown &amp; sticky TOC</li>
-                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Instant Polar wheel download</li>
-                </ul>
-                <button id="cta-hamza" onclick="buyOrAddTheme('hamza', 'single')" class="mt-8 w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-sm transition-colors">
-                    Buy hamza on Polar ($39.99)
-                </button>
-            </div>
 
-            <div class="p-8 rounded-2xl bg-white border border-slate-200 flex flex-col">
-                <h2 class="text-lg font-bold text-slate-900">Both Themes Bundle</h2>
-                <p class="text-sm text-slate-500 mt-1">mohtat + hamza v0.1.2 wheels (10% off $75.98).</p>
-                <div class="mt-6 flex items-baseline gap-1">
-                    <span id="price-tier-3" class="text-4xl font-extrabold text-slate-900">$68.38</span>
-                    <span class="text-xs text-slate-500 font-medium">/ one-time</span>
+                <div class="grid sm:grid-cols-3 gap-3 shrink-0">
+                    <div class="rounded-xl bg-white border border-slate-200 p-4">
+                        <div class="text-xs font-semibold text-slate-500">1 Theme</div>
+                        <div class="text-lg font-extrabold text-slate-900 mt-0.5">Standard</div>
+                        <div class="text-[11px] text-slate-500 mt-1">0% discount</div>
+                    </div>
+                    <div class="rounded-xl bg-white border border-emerald-200 p-4">
+                        <div class="text-xs font-semibold text-emerald-700">Any 2 Themes</div>
+                        <div class="text-lg font-extrabold text-slate-900 mt-0.5">10% Off</div>
+                        <div class="text-[11px] font-mono text-slate-600 mt-1">Code: KHM102S</div>
+                    </div>
+                    <div class="rounded-xl bg-white border border-indigo-200 p-4">
+                        <div class="text-xs font-semibold text-indigo-700">Any 3 Themes</div>
+                        <div class="text-lg font-extrabold text-slate-900 mt-0.5">15% Off</div>
+                        <div class="text-[11px] font-mono text-slate-600 mt-1">Code: KHM153S</div>
+                    </div>
                 </div>
-                <ul class="mt-6 space-y-3 text-sm text-slate-600 flex-1">
-                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Both v0.1.2 .whl packages included</li>
-                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> 10% bundle discount ($7.60 off $75.98)</li>
-                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Future SphinxForge theme updates</li>
-                </ul>
-                <button id="cta-bundle" onclick="openBundleCheckout()" class="mt-8 w-full py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-semibold text-sm transition-colors">
-                    Get Both Themes Bundle ($68.38)
-                </button>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <div id="site-footer"></div>
     <div id="site-overlays"></div>
-    <script src="../assets/js/catalog.js"></script>
-    <script src="../assets/js/store.js"></script>
+
     <script>
-        injectSharedChrome();
+        document.addEventListener('DOMContentLoaded', () => {
+            injectSharedChrome();
 
-        const BUNDLE_POLAR_URL = 'https://buy.polar.sh/polar_cl_qnEcPfETlY8Qg0Z9tLQI48EPQmVlwLGiUZ9Mf0zq2f8';
+            const grid = document.getElementById('pricing-cards-grid');
+            if (!grid || typeof THEMES === 'undefined') return;
 
-        function setPricingView(mode) {
-            const isBundle = mode === 'bundle';
-            const activeMode = isBundle ? 'bundle' : 'single';
-            const singleBtn = document.getElementById('billing-single');
-            const bundleBtn = document.getElementById('billing-bundle');
-            const plan = (typeof PRICING_PLANS !== 'undefined' && PRICING_PLANS[activeMode])
-                ? PRICING_PLANS[activeMode]
-                : { tier1: '$35.99', tier2: '$39.99', tier3: isBundle ? '$68.38' : '$75.98' };
+            const availableThemes = THEMES.filter(t => t.available !== false);
 
-            document.getElementById('price-tier-1').textContent = plan.tier1;
-            document.getElementById('price-tier-2').textContent = plan.tier2;
-            document.getElementById('price-tier-3').textContent = plan.tier3;
+            grid.innerHTML = availableThemes.map(theme => `
+                <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-bold ${theme.badgeColor || 'bg-slate-900 text-white'}">
+                                ${theme.badge || 'Available'}
+                            </span>
+                            <h2 class="mt-2 font-mono font-bold text-base text-slate-900">${theme.name}</h2>
+                            <p class="text-xs text-slate-500">${theme.tagline}</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-2xl font-extrabold text-slate-900">${formatPrice(theme.price)}</div>
+                            <div class="text-[11px] text-slate-500">one-time</div>
+                        </div>
+                    </div>
 
-            const activeClass = 'px-4 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm ring-1 ring-slate-900/10 transition-all';
-            const inactiveClass = 'px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+                    <p class="mt-4 text-xs sm:text-sm text-slate-600 leading-relaxed">${theme.description}</p>
 
-            if (bundleBtn && singleBtn) {
-                bundleBtn.className = isBundle ? activeClass : inactiveClass;
-                singleBtn.className = !isBundle ? activeClass : inactiveClass;
-                bundleBtn.setAttribute('aria-pressed', String(isBundle));
-                singleBtn.setAttribute('aria-pressed', String(!isBundle));
-            }
+                    <ul class="mt-5 space-y-2 text-xs text-slate-700 flex-1">
+                        ${(theme.features || []).map(feat => `
+                            <li class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                <span>${feat}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
 
-            const mohtatBtn = document.getElementById('cta-mohtat');
-            const hamzaBtn = document.getElementById('cta-hamza');
-            const bundleCtaBtn = document.getElementById('cta-bundle');
-
-            if (mohtatBtn) {
-                mohtatBtn.textContent = isBundle
-                    ? `Buy mohtat (${plan.tier1} w/ 10% off)`
-                    : `Buy mohtat on Polar (${plan.tier1})`;
-            }
-            if (hamzaBtn) {
-                hamzaBtn.textContent = isBundle
-                    ? `Buy hamza (${plan.tier2} w/ 10% off)`
-                    : `Buy hamza on Polar (${plan.tier2})`;
-            }
-            if (bundleCtaBtn) {
-                bundleCtaBtn.textContent = isBundle
-                    ? `Get Bundle on Polar (${plan.tier3})`
-                    : `Get Both Themes Bundle (${plan.tier3})`;
-            }
-        }
-
-        function openBundleCheckout() {
-            const url = (typeof BUNDLE_CONFIG !== 'undefined' && BUNDLE_CONFIG.polarUrl)
-                ? BUNDLE_CONFIG.polarUrl
-                : BUNDLE_POLAR_URL;
-
-            if (url) {
-                window.open(url, '_blank', 'noopener,noreferrer');
-                if (typeof showToast === 'function') {
-                    showToast('Opening Polar checkout for Both Themes Bundle');
-                }
-            }
-        }
-
-        setPricingView('single');
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2.5">
+                        <button
+                            type="button"
+                            onclick="addToCart('${theme.id}', 'unlimited')"
+                            class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition-colors"
+                        >
+                            Add to Cart
+                        </button>
+                        <button
+                            type="button"
+                            onclick="openPreviewModal('${theme.id}')"
+                            class="py-2.5 px-3.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors"
+                        >
+                            Preview
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        });
     </script>
 </body>
 </html>

@@ -136,7 +136,7 @@ function injectSharedChrome() {
                                 </div>
                                 SphinxForge
                             </div>
-                            <p class="mt-3 text-sm leading-relaxed max-w-sm">Premium documentation themes crafted for Python libraries, developer portals, and modern technical teams. Home of <span class="text-slate-200">mohtat-sphinx-theme</span> and <span class="text-slate-200">hamza-sphinx-theme</span>.</p>
+                            <p class="mt-3 text-sm leading-relaxed max-w-sm">Premium documentation themes crafted for Python libraries, developer portals, and modern technical teams. Home of <span class="text-slate-200">mohtat-sphinx-theme</span>, <span class="text-slate-200">hamza-sphinx-theme</span>, and <span class="text-slate-200">kabul-sphinx-theme</span>.</p>
                         </div>
 
                         <div class="md:col-span-3 space-y-2.5 text-sm">
@@ -263,16 +263,25 @@ function injectSharedChrome() {
                         </button>
                     </div>
                     <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
-                    <div id="cart-footer" class="p-6 border-t border-slate-200 bg-slate-50 space-y-4">
-                        <div class="flex items-center justify-between text-sm">
-                            <span class="text-slate-600 font-medium">Subtotal</span>
-                            <span id="cart-subtotal" class="text-xl font-extrabold text-slate-900">$0</span>
-                        </div>
-                        <button id="checkout-btn" onclick="handleCheckout()" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition-colors disabled:opacity-50">
-                            Proceed to Polar Checkout
-                        </button>
-                        <p class="text-[11px] text-center text-slate-500">One-time per-version purchase via Polar. All sales final once delivered.</p>
-                    </div>
+<div id="cart-footer" class="p-6 border-t border-slate-200 bg-slate-50 space-y-3">
+    <div id="cart-discount-banner" class="hidden p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs flex items-center justify-between gap-2"></div>
+    <div class="flex items-center justify-between text-xs text-slate-500">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">$0</span>
+    </div>
+    <div id="cart-discount-row" class="hidden items-center justify-between text-xs text-emerald-700 font-semibold">
+        <span id="cart-discount-label">Bundle Discount</span>
+        <span id="cart-discount-amount">-$0.00</span>
+    </div>
+    <div class="flex items-center justify-between text-sm pt-1 border-t border-slate-200">
+        <span class="text-slate-700 font-semibold">Total</span>
+        <span id="cart-total" class="text-xl font-extrabold text-slate-900">$0</span>
+    </div>
+    <button id="checkout-btn" onclick="handleCheckout()" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition-colors disabled:opacity-50">
+        Proceed to Polar Checkout
+    </button>
+    <p class="text-[11px] text-center text-slate-500">One-time per-version purchase via Polar. All sales final once delivered.</p>
+</div>
                 </div>
             </div>
 
@@ -584,6 +593,30 @@ function removeFromCart(themeId) {
     updateCartUI();
 }
 
+function getCartBundleSummary() {
+    const ids = [...new Set(cart.map(item => item.id))].sort();
+    const count = ids.length;
+    const subtotal = Number(
+        cart.reduce((sum, item) => sum + (Number(item.basePrice) || 0), 0).toFixed(2)
+    );
+
+    const codes = typeof DISCOUNT_CODES === 'object' && DISCOUNT_CODES ? DISCOUNT_CODES : {};
+    const discountMeta = count >= 3
+        ? (codes[3] || { code: 'KHM153S', percent: 15, label: '15% off' })
+        : count === 2
+            ? (codes[2] || { code: 'KHM102S', percent: 10, label: '10% off' })
+            : null;
+
+    const discountPercent = discountMeta ? discountMeta.percent : 0;
+    const discountAmount = Number((subtotal * (discountPercent / 100)).toFixed(2));
+    const total = Number((subtotal - discountAmount).toFixed(2));
+    const key = ids.join('+');
+    const links = typeof BUNDLE_LINKS === 'object' && BUNDLE_LINKS ? BUNDLE_LINKS : {};
+    const polarUrl = links[key] || '';
+
+    return { ids, count, subtotal, discountMeta, discountPercent, discountAmount, total, key, polarUrl };
+}
+
 function updateCartUI() {
     const badge = document.getElementById('cart-badge');
     const container = document.getElementById('cart-items');
@@ -597,17 +630,24 @@ function updateCartUI() {
     setTimeout(() => badge.classList.remove('scale-125'), 180);
 
     if (cart.length === 0) {
-        container.innerHTML = `
-            <div class="text-center py-12 text-slate-400">
-                <svg class="w-12 h-12 mx-auto mb-3 opacity-50" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                <p class="text-sm font-medium text-slate-600">Your cart is empty</p>
-                <p class="text-xs mt-1">Explore mohtat-sphinx-theme &amp; more to get started.</p>
-            </div>
-        `;
-        subtotalEl.textContent = '$0';
-        checkoutBtn.disabled = true;
-        return;
-    }
+            container.innerHTML = `
+                <div class="text-center py-12 text-slate-400">
+                    <svg class="w-12 h-12 mx-auto mb-3 opacity-50" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                    <p class="text-sm font-medium text-slate-600">Your cart is empty</p>
+                    <p class="text-xs mt-1">Explore mohtat-sphinx-theme, hamza-sphinx-theme &amp; kabul-sphinx-theme.</p>
+                </div>
+            `;
+            subtotalEl.textContent = '$0';
+            const discountRow = document.getElementById('cart-discount-row');
+            const totalEl = document.getElementById('cart-total');
+            const bannerEl = document.getElementById('cart-discount-banner');
+            discountRow?.classList.add('hidden');
+            discountRow?.classList.remove('flex');
+            bannerEl?.classList.add('hidden');
+            if (totalEl) totalEl.textContent = '$0';
+            checkoutBtn.disabled = true;
+            return;
+        }
 
     checkoutBtn.disabled = false;
     let subtotal = 0;
@@ -636,16 +676,49 @@ function updateCartUI() {
     }).join('');
 
     subtotalEl.textContent = formatPrice(subtotal);
+    const summary = getCartBundleSummary();
+        const discountRow = document.getElementById('cart-discount-row');
+        const discountLabel = document.getElementById('cart-discount-label');
+        const discountAmountEl = document.getElementById('cart-discount-amount');
+        const totalEl = document.getElementById('cart-total');
+        const bannerEl = document.getElementById('cart-discount-banner');
+
+        subtotalEl.textContent = formatPrice(summary.subtotal);
+
+        if (summary.discountMeta) {
+            discountRow?.classList.remove('hidden');
+            discountRow?.classList.add('flex');
+            if (discountLabel) discountLabel.textContent = `Bundle Discount (${summary.discountPercent}% off)`;
+            if (discountAmountEl) discountAmountEl.textContent = `-${formatPrice(summary.discountAmount)}`;
+            if (totalEl) totalEl.textContent = formatPrice(summary.total);
+            if (bannerEl) {
+                bannerEl.classList.remove('hidden');
+                bannerEl.innerHTML = `
+                    <span>Use code <strong class="font-mono">${summary.discountMeta.code}</strong> at Polar checkout</span>
+                    <button type="button" onclick="copyText('${summary.discountMeta.code}', 'Promo code copied!')" class="px-2 py-0.5 rounded bg-emerald-600 text-white font-semibold">Copy</button>
+                `;
+            }
+        } else {
+            discountRow?.classList.add('hidden');
+            discountRow?.classList.remove('flex');
+            if (totalEl) totalEl.textContent = formatPrice(summary.subtotal);
+            if (bannerEl) {
+                bannerEl.classList.remove('hidden');
+                bannerEl.innerHTML = `<span>Add 1 more theme to unlock <strong>10% off</strong> (code <strong class="font-mono">KHM102S</strong>).</span>`;
+            }
+        }
+
 }
 
 function handleCheckout() {
-    const polarItem = cart
-        .map(item => THEMES.find(t => t.id === item.id))
-        .find(theme => theme && theme.polarUrl);
+    const summary = getCartBundleSummary();
 
-    if (polarItem) {
-        window.open(polarItem.polarUrl, '_blank', 'noopener,noreferrer');
-        showToast(`Opening Polar checkout for ${polarItem.name}`);
+    if (summary.polarUrl) {
+        if (summary.discountMeta) {
+            copyText(summary.discountMeta.code, `Copied ${summary.discountMeta.code} — paste at Polar checkout`);
+        }
+        window.open(summary.polarUrl, '_blank', 'noopener,noreferrer');
+        showToast(`Opening Polar checkout (${summary.key})`);
         return;
     }
 
@@ -666,6 +739,13 @@ function handleCheckout() {
     saveCartToStorage();
     document.getElementById('cart-badge').textContent = '0';
     document.getElementById('cart-subtotal').textContent = '$0';
+    const totalEl = document.getElementById('cart-total');
+    if (totalEl) totalEl.textContent = '$0';
+    const discountRow = document.getElementById('cart-discount-row');
+    const bannerEl = document.getElementById('cart-discount-banner');
+    discountRow?.classList.add('hidden');
+    discountRow?.classList.remove('flex');
+    bannerEl?.classList.add('hidden');
 }
 
 function resetAfterCheckout() {

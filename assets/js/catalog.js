@@ -39,6 +39,28 @@ const BUNDLE_CONFIG = {
     polarUrl: 'https://buy.polar.sh/polar_cl_qnEcPfETlY8Qg0Z9tLQI48EPQmVlwLGiUZ9Mf0zq2f8'
 };
 
+// Matches the discount codes in your Polar dashboard
+const DISCOUNT_CODES = {
+    2: { code: 'KHM102S', percent: 10, label: '10% off' },
+    3: { code: 'KHM153S', percent: 15, label: '15% off' }
+};
+
+// Keys are alphabetically sorted theme IDs joined with '+'
+const BUNDLE_LINKS = {
+    // 1 theme (0% off) — already live
+    'hamza': 'https://buy.polar.sh/polar_cl_QTwBAsOqH9l9H5D54Dob64dAKadOASpaUHZDD4LGOhT',
+    'kabul': 'https://buy.polar.sh/polar_cl_dw6NHqLxtBM5tkv28B1Yw4GUVlN3yQ1LJ0UU43jKg3V',
+    'mohtat': 'https://buy.polar.sh/polar_cl_ZVPKcQiw1Vi5JfCYVJNGUa4co3gyNdMrZmc3Q20SZ6T',
+
+    // 2 themes (10% off)
+    'hamza+mohtat': 'https://buy.polar.sh/polar_cl_qnEcPfETlY8Qg0Z9tLQI48EPQmVlwLGiUZ9Mf0zq2f8',
+    'hamza+kabul': 'https://buy.polar.sh/polar_cl_bwEdkDTkrl5hKA2pRaWMwuy5VIp5gj0iVlRcH1oXz9b',
+    'kabul+mohtat': 'https://buy.polar.sh/polar_cl_IgwQ8gERAvITj77i0HfPlFEhHbMR8tvh6IFMb3SsRGG',
+
+    // 3 themes (15% off)
+    'hamza+kabul+mohtat': 'https://buy.polar.sh/polar_cl_2MqLiigcupNIiSjjoMO5zwkkdp2VLFLwr4UUR2BBfYg'
+};
+
 const THEMES = [
         {
             id: 'mohtat',
