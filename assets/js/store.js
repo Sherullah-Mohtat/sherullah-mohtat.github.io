@@ -70,7 +70,7 @@ function injectSharedChrome() {
             <header class="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-md border-b border-slate-200/80">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="flex items-center justify-between h-16">
-                        <a href="${base}index.html" class="flex items-center gap-2.5 group">
+                        <a href="${base}index" class="flex items-center gap-2.5 group">
                             <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow">
                                 <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
@@ -80,10 +80,10 @@ function injectSharedChrome() {
                         </a>
 
                         <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-                            <a href="${base}pages/themes.html" class="hover:text-indigo-600 transition-colors">Themes</a>
-                            <a href="${base}pages/features.html" class="hover:text-indigo-600 transition-colors">Features</a>
-                            <a href="${base}pages/pricing.html" class="hover:text-indigo-600 transition-colors">Pricing</a>
-                            <a href="${base}pages/faq.html" class="hover:text-indigo-600 transition-colors">FAQ</a>
+                            <a href="${base}pages/themes" class="hover:text-indigo-600 transition-colors">Themes</a>
+                            <a href="${base}pages/features" class="hover:text-indigo-600 transition-colors">Features</a>
+                            <a href="${base}pages/pricing" class="hover:text-indigo-600 transition-colors">Pricing</a>
+                            <a href="${base}pages/faq" class="hover:text-indigo-600 transition-colors">FAQ</a>
                         </nav>
 
                         <div class="flex items-center gap-2 sm:gap-3">
@@ -115,10 +115,10 @@ function injectSharedChrome() {
                 </div>
 
                 <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2 shadow-lg">
-                    <a href="${base}pages/themes.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600">Themes</a>
-                    <a href="${base}pages/features.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600">Features</a>
-                    <a href="${base}pages/pricing.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600">Pricing</a>
-                    <a href="${base}pages/faq.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600">FAQ</a>
+                    <a href="${base}pages/themes" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600">Themes</a>
+                    <a href="${base}pages/features" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600">Features</a>
+                    <a href="${base}pages/pricing" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600">Pricing</a>
+                    <a href="${base}pages/faq" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600">FAQ</a>
                 </div>
             </header>
         `;
@@ -141,10 +141,10 @@ function injectSharedChrome() {
 
                         <div class="md:col-span-3 space-y-2.5 text-sm">
                             <h4 class="font-semibold text-white mb-3">Marketplace</h4>
-                            <a href="${base}pages/themes.html" class="block hover:text-white transition-colors">All Themes</a>
-                            <a href="${base}pages/features.html" class="block hover:text-white transition-colors">Features</a>
-                            <a href="${base}pages/pricing.html" class="block hover:text-white transition-colors">Licensing &amp; Pricing</a>
-                            <a href="${base}pages/faq.html" class="block hover:text-white transition-colors">FAQ</a>
+                            <a href="${base}pages/themes" class="block hover:text-white transition-colors">All Themes</a>
+                            <a href="${base}pages/features" class="block hover:text-white transition-colors">Features</a>
+                            <a href="${base}pages/pricing" class="block hover:text-white transition-colors">Licensing &amp; Pricing</a>
+                            <a href="${base}pages/faq" class="block hover:text-white transition-colors">FAQ</a>
                         </div>
 
                         <div class="md:col-span-4">
@@ -161,11 +161,11 @@ function injectSharedChrome() {
                     <div class="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
                         <p>&copy; ${SITE_CONFIG.copyrightYear} Sherullah. All rights reserved.</p>
                         <div class="flex items-center gap-5">
-                            <a href="${base}pages/terms.html" class="hover:text-white transition-colors">Terms</a>
-                            <a href="${base}pages/privacy.html" class="hover:text-white transition-colors">Privacy</a>
-                            <a href="${base}pages/themes.html" class="hover:text-white transition-colors">Catalog</a>
-                            <a href="${base}pages/license.html" class="hover:text-white transition-colors">Licenses</a>
-                            <a href="${base}pages/sponsor.html" class="hover:text-white transition-colors">Sponsor</a>
+                            <a href="${base}pages/terms" class="hover:text-white transition-colors">Terms</a>
+                            <a href="${base}pages/privacy" class="hover:text-white transition-colors">Privacy</a>
+                            <a href="${base}pages/themes" class="hover:text-white transition-colors">Catalog</a>
+                            <a href="${base}pages/license" class="hover:text-white transition-colors">Licenses</a>
+                            <a href="${base}pages/sponsor" class="hover:text-white transition-colors">Sponsor</a>
                         </div>
                     </div>
                 </div>
@@ -348,7 +348,7 @@ function navigateToThemeSearch() {
         searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
         setTimeout(() => searchInput.focus(), 350);
     } else {
-        window.location.href = `${getBasePath()}pages/themes.html`;
+        window.location.href = `${getBasePath()}pages/themes`;
     }
 }
 
