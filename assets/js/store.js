@@ -47,7 +47,7 @@ function calculateItemPrice(basePrice, licenseKey = 'unlimited') {
 
 function injectFavicon() {
     const base = getBasePath();
-    const iconHref = `${base}assets/images/favicon.jpg`;
+    const iconHref = `${base}assets/images/sherullah.png`;
 
     let link = document.querySelector("link[rel='icon']");
     if (!link) {
